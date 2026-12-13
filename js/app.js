@@ -39,7 +39,7 @@ class App {
     this.home = await buildHome(this.E, { hdr: 'assets/hdr/st_fagans_interior_1k.hdr', yieldFn }); this.envs.ev = this.home.S.environment;
     this.home.o.letters.api.sealTop.userData.act = 'crack';
     this.film = new LiveFilm(this.E, this.cam, { home: this.home, street: null, audio: this.audio, ui: this });
-    this.manifest = await fetch('film/manifest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    this.manifest = await fetch('film/manifest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null); if (this.manifest && this.manifest.clips) VideoFilm.prefetch(this.manifest);
     this.film.update(0); this.E.U.uFade.value = 0.25; this.mode = 'gate'; this.progress(0.45, 'Sokak kuruluyor');
     $('#gate').classList.add('ready'); this.mark('film'); this.homeReady = true; if (this.waitHome) this.waitHome();
     this.street = await buildStreet(this.E, { base: 'assets/', yieldFn }); this.envs.sokak = this.street.S.environment; this.film.setStreet(this.street); this.film.preparePhoto(); this.mark('street'); this.progress(0.75, 'Müze kuruluyor');
@@ -101,7 +101,7 @@ class App {
   syncSound() { const on = this.audio.on, b = $('#sound'); b.setAttribute('aria-pressed', String(on)); b.querySelector('span').textContent = on ? 'Ses açık' : 'Ses kapalı'; const f = $('#fSound'); f.setAttribute('aria-pressed', String(on)); f.textContent = on ? 'Ses açık' : 'Ses kapalı'; $('#setSound').checked = on; }
   // açılış filmi: zayıf cihazda (düşük kalite) ya da istenirse önceden çizilmiş klipler; aksi halde canlı 3D
   useVideo() { const has = this.manifest && Array.isArray(this.manifest.clips) && this.manifest.clips.length; if (!has) return false; const q = new URLSearchParams(location.search).get('film'), pref = store.get('lf3-film', 'auto');
-    if (q === 'video' || pref === 'video') return true; if (q === 'live' || pref === 'live') return false; return Q.tier === 'low' || !!(navigator.connection && navigator.connection.saveData); }
+    if (q === 'video' || pref === 'video') return true; if (q === 'live' || pref === 'live') return false; return true; }  // video klipler varsayılan: canlı 3B film müze kurulurken takılıyordu (canlı için ?film=live ya da Ayarlar)
   async startFilm(sound) { if (this._starting) return; this._starting = true;
     if (!this.homeReady) { const b = sound ? $('#bStart') : $('#bSilent'); b.setAttribute('aria-busy', 'true'); b.dataset.t = b.textContent; b.textContent = 'Film hazırlanıyor…'; this.announce('Film hazırlanıyor, birkaç saniye sürebilir.'); await new Promise((r) => (this.waitHome = r)); b.textContent = b.dataset.t; b.removeAttribute('aria-busy'); }
     await this.audio.start(sound); this.syncSound(); document.body.classList.add('film'); $('#gate').classList.add('gone'); this.mode = 'film'; this.film.t = 0;

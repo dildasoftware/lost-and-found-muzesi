@@ -113,15 +113,18 @@ export class LiveFilm {
 
 // Harici video modu: film/manifest.json varsa beş klip sırayla oynar (dosyalar blob olarak yüklenir),
 // son klibin bitiş karesi canlı sokak sahnesinin kapı karesiyle eşleşir; kapı geçişi yine canlı 3D'dir.
+const CLIP_CACHE = new Map(); // klip adı -> Promise<blob URL>; önceden indirilir, film başlayınca hazır bekler
 export class VideoFilm {
+  static prefetch(manifest) { try { const el = document.createElement('video'), fm = manifest.formats || [], ext = fm.find((e) => el.canPlayType(e === 'mp4' ? 'video/mp4; codecs="avc1.42E01E"' : 'video/webm; codecs="vp9"')) || fm[0];
+    manifest.clips.forEach((c) => { const u = ext && !/\.(mp4|webm)$/.test(c) ? c + '.' + ext : c; if (!CLIP_CACHE.has(u)) { const j = fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.blob(); }).then((b) => URL.createObjectURL(b)); j.catch(() => CLIP_CACHE.delete(u)); CLIP_CACHE.set(u, j); } }); } catch (e) { /* önceden indirme isteğe bağlı */ } }
   constructor(app, manifest) { this.app = app; this.m = manifest; const el = this.el = document.createElement('video'); el.muted = true; el.playsInline = true; el.setAttribute('playsinline', ''); el.preload = 'auto'; el.setAttribute('aria-hidden', 'true');
     Object.assign(el.style, { position: 'fixed', inset: '0', width: '100vw', height: '100vh', objectFit: 'cover', zIndex: '5', background: '#000', transition: 'opacity .7s' }); document.body.appendChild(el);
     // klip doğrudan ya da (sunucu mp4 vermiyorsa) base64 metin olarak alınır
     const get = (c) => fetch(c).then((r) => { if (!r.ok) throw new Error(c); return r.blob(); }).catch(() => fetch(c + '.b64.txt').then((r) => { if (!r.ok) throw new Error(c); return r.text(); }).then((t) => { const s = atob(t.trim()), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Blob([u], { type: 'video/mp4' }); }));
     const fm = this.m.formats || [], ext = fm.find((e) => el.canPlayType(e === 'mp4' ? 'video/mp4; codecs="avc1.42E01E"' : 'video/webm; codecs="vp9"')) || fm[0], name = (c) => (ext && !/\.(mp4|webm)$/.test(c) ? c + '.' + ext : c);
-    this.jobs = this.m.clips.map((c) => get(name(c)).then((b) => URL.createObjectURL(b))); this.jobs.forEach((j) => j.catch(() => {})); }
+    this.jobs = this.m.clips.map((c) => CLIP_CACHE.get(name(c)) || get(name(c)).then((b) => URL.createObjectURL(b))); this.jobs.forEach((j) => j.catch(() => {})); }
   async play(onEnd) { for (let i = 0; i < this.jobs.length && !this.stopped; i++) { let url; try { url = await this.jobs[i]; } catch { break; } if (this.stopped) break; const sc = SCENES[i] || SCENES[SCENES.length - 1]; this.app.caption(sc.cap, sc.id); this.app.audio && this.app.audio.scene(sc.id);
-      this.el.src = url; await this.el.play().catch(() => {}); await new Promise((r) => { this._next = r; this.el.onended = r; this.el.onerror = r; }); } onEnd && onEnd(); }
+      this.el.src = url; this.el.playbackRate = 1.3; await this.el.play().catch(() => {}); await new Promise((r) => { this._next = r; this.el.onended = r; this.el.onerror = r; }); } onEnd && onEnd(); }
   skip() { this.stopped = true; this._next && this._next(); }
   hide() { this.el.style.opacity = '0'; setTimeout(() => this.el.remove(), 800); }
 }
