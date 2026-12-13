@@ -153,9 +153,12 @@ export async function buildStreet(E, { base = 'assets/', yieldFn = async () => {
   const leaves = []; for (const s of [-1, 1]) { const hinge = group(door, [s * DW / 2, step, 0.02]); const leaf = group(hinge, [-s * DW / 4, 0, 0]);
     mesh(G.box(DW / 2 - 0.008, DH - 0.01, 0.06), doorWood, leaf, { pos: [0, DH / 2, 0] });
     for (const [py, ph] of [[0.42, 0.55], [1.18, 0.75], [1.96, 0.62]]) { const pn = G.rrShape(DW / 2 - 0.2, ph, 0.04); mesh(G.extrude(pn, 0.02, 0.008), doorWood, leaf, { pos: [0, py, 0.04] }); const pn2 = G.rrShape(DW / 2 - 0.32, ph - 0.14, 0.03); mesh(G.extrude(pn2, 0.016, 0.006), doorWood, leaf, { pos: [0, py, 0.058] }); }
-    mesh(G.torus(0.05, 0.008, 10, 32), brass, leaf, { pos: [-s * (DW / 4 - 0.12), 1.3, 0.07] }); mesh(G.sph(0.016, 16, 12), brass, leaf, { pos: [-s * (DW / 4 - 0.12), 1.35, 0.07] });
+    const kx = -s * (DW / 4 - 0.13);
+    if (s < 0) { // sol kanat: büyük tokmak (erkek misafir, kalın ses) üstte, küçük tokmak (kadın misafir, ince ses) altta
+      mesh(G.cyl(0.05, 0.05, 0.012, 24), brass, leaf, { pos: [kx, 1.6, 0.068], rot: [PI / 2, 0, 0] }); mesh(G.torus(0.075, 0.013, 12, 36), brass, leaf, { pos: [kx, 1.52, 0.085] }); mesh(G.sph(0.022, 16, 12), brass, leaf, { pos: [kx, 1.6, 0.08] });
+      mesh(G.cyl(0.026, 0.026, 0.01, 20), brass, leaf, { pos: [kx, 1.2, 0.068], rot: [PI / 2, 0, 0] }); mesh(G.torus(0.035, 0.006, 10, 28), brass, leaf, { pos: [kx, 1.16, 0.078] }); mesh(G.sph(0.011, 12, 10), brass, leaf, { pos: [kx, 1.2, 0.075] });
+    } else mesh(G.sph(0.018, 16, 12), brass, leaf, { pos: [kx, 1.25, 0.075] }); // sağ kanat: yalnızca topuz
     leaves.push({ hinge, s }); }
-  const knock = group(door, [-DW / 4 + 0.12, step + 1.62, 0.1]); mesh(G.torus(0.06, 0.01, 10, 32), brass, knock, { rot: [0, 0, 0] });
   for (const x of [-1.15, 1.15]) { const gr = makeGeranium(); gr.g.position.set(x, 0.36, 0.25); gr.g.scale.setScalar(1.25); door.add(gr.g); }
   const doorLight = new THREE.PointLight('#ffb466', 0, 7, 1.6); doorLight.position.set(0, step + DH + 0.75, 0.55); door.add(doorLight);
   const sconce = group(door, [0, step + DH + 0.62, 0.12]); mesh(G.box(0.05, 0.05, 0.16), M.std('#1c1a17', 0.5, 0.6), sconce, { pos: [0, 0, 0.06] }); const sconceGlass = M.std('#fff1d6', 0.3, 0, { emissive: '#ffb45c', emissiveIntensity: 0 }); mesh(G.cyl(0.065, 0.05, 0.2, 6), sconceGlass, sconce, { pos: [0, -0.04, 0.17] }); mesh(G.cone ? G.cyl(0.0, 0.085, 0.08, 6) : G.cyl(0.0, 0.085, 0.08, 6), M.std('#1c1a17', 0.5, 0.6), sconce, { pos: [0, 0.1, 0.17] });
