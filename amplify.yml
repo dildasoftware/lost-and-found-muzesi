@@ -14,7 +14,11 @@ frontend:
     - pattern: '**/*.js'
       headers:
         - key: Cache-Control
-          value: 'public, max-age=300'
+          value: 'no-cache'
+    - pattern: '**/*.html'
+      headers:
+        - key: Cache-Control
+          value: 'no-cache'
     - pattern: 'assets/**/*'
       headers:
         - key: Cache-Control
