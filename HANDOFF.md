@@ -74,4 +74,4 @@ Son sonuçlar (headless SwiftShader): 19/19 eser hatasız; anı kaydı/kart çal
 - Gerçek cihazda FPS ölçülmedi (Ayarlar › "Bu cihazda performansı ölç" var).
 - Fotogerçekçi PBR dokular için polyhaven/wikimedia erişimi gerekir (şimdilik prosedürel dokular).
 - Gerçek ekran okuyucu testi yapılmadı (axe otomatik testi temiz).
-- Lisanslar: Khronos glTF örnekleri — ChairDamaskPurplegold (CC BY 4.0, Eric Chadwick), GlassVaseFlowers (CC0), Lantern (CC0), ToyCar (CC BY 4.0, Guido Odendahl). HDR ortam ışıkları Poly Haven (CC0). Diğer her şey projede üretildi.
+- Lisanslar: Khronos glTF örnekleri — ChairDamaskPurplegold (CC BY 4.0, Eric Chadwick), GlassVaseFlowers (CC0), Lantern (CC0), ToyCar (CC0). HDR ortam ışıkları Poly Haven (CC0). Diğer her şey projede üretildi.
