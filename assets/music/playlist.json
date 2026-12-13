@@ -1,0 +1,6 @@
+{
+  "_aciklama": "Boş bırakılırsa pikap, kaset ve radyo tarayıcıda sentezlenen özgün makam ezgilerini çalar. Telifi bitmiş ya da lisanslı bir kayıt eklemek için örnek: \"pikap\": [{\"src\": \"assets/music/hicaz-1925.mp3\", \"title\": \"Eser adı — Okuyan, 1925\", \"credit\": \"Kamu malı (Wikimedia Commons)\"}]",
+  "pikap": [],
+  "kaset": [],
+  "radyo": []
+}
