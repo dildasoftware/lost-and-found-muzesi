@@ -1,0 +1,9 @@
+{
+  "name": "lost-and-found-muzesi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kaybolan Şeylerin Müzesi - statik web sitesi (derleme gerektirmez)",
+  "scripts": {
+    "build": "node build.js"
+  }
+}

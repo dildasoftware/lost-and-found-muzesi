@@ -3,9 +3,9 @@ frontend:
   phases:
     build:
       commands:
-        - echo "Statik site - derleme adimi yok"
+        - npm run build
   artifacts:
-    baseDirectory: /
+    baseDirectory: dist
     files:
       - '**/*'
   cache:
