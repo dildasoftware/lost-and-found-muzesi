@@ -321,6 +321,7 @@ body.rm *,body.rm *::before,body.rm *::after{transition-duration:.01ms!important
 @media (max-width:720px){.g-stage,.bd-stage{grid-template-columns:1fr}.g-card{max-width:300px;width:100%;margin:0 auto}.bd-leaf{max-width:320px;width:100%;margin:0 auto}.qr{float:none;margin:0 0 16px}}
 @media (prefers-reduced-motion:reduce){.g-face,.bd-face{transition:none}.bd-leaf.tear .bd-front{animation:none}}
 #topnav button{white-space:nowrap}
+@media (max-aspect-ratio:1/1){body.film .bars{height:0!important}#filmCtl{bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important}#caption{bottom:calc(env(safe-area-inset-bottom,0px) + 90px)}}
 </style>
 </head>
 <body>
@@ -336,14 +337,14 @@ body.rm *,body.rm *::before,body.rm *::after{transition-duration:.01ms!important
     <p class="wordmark">Lost &amp; Found</p>
     <h1 id="gTitle">Kaybolan Şeylerin Müzesi</h1>
     <p class="slogan">Bazı şeyler kaybolmaz. Sadece hatırlanmayı bekler.</p>
-    <p class="lede">Gündelik hayattan sessizce çekilen on dokuz nesnenin canlı 3D müzesi. Önce yirmi saniyelik bir film, sonra kapıyı siz açıyorsunuz.</p>
+    <p class="lede">Gündelik hayattan sessizce çekilen on dokuz nesnenin canlı 3D müzesi. Önce kısa bir film, sonra kapıyı siz açıyorsunuz.</p>
     <div class="acts">
       <button class="btn" id="bStart" disabled>Filmi sesli başlat</button>
       <button class="btn ghost" id="bSilent" disabled>Sessiz başlat</button>
       <button class="linkish" id="bMuseum" disabled>Filmi atla, müzeye gir</button>
     </div>
     <div id="load" role="progressbar" aria-label="Yükleniyor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="loadTrack"><div id="loadBar"></div></div><p id="loadText">Hazırlanıyor</p></div>
-    <p class="note">Film video değil: sahneler şu an tarayıcınızda gerçek zamanlı çiziliyor. Kulaklıkla daha güzel.</p>
+    <p class="note">Filmin sahneleri müzenin kendi 3D dünyasından çekildi. Kulaklıkla daha güzel.</p>
   </div>
 </section>
 
