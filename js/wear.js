@@ -1,4 +1,4 @@
-// Lost & Found V3 — öncelikli nesnelere malzemeye göre kullanım izi (yalnızca müzedeki kopyalar)
+// Lost & Found — öncelikli nesnelere malzemeye göre kullanım izi (yalnızca müzedeki kopyalar)
 import { THREE } from './core.js';
 import * as TX from './tex.js';
 export const WEAR = { kaset: 'plastic', telefon: 'plastic', tv: 'plastic', radyoteyp: 'plastic', mektup: 'paper', semaver: 'metal', sekerlik: 'glass', misket: 'glass', lambaliradyo: 'plastic', pikap: 'plastic', kolonya: 'glass', gazlambasi: 'glass', jeton: 'metal', kumbara: 'plastic' };

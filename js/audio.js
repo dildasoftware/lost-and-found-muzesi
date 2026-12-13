@@ -1,4 +1,4 @@
-// Lost & Found V2 — ses: tamamı tarayıcıda sentezlenen ortam sesleri ve nesne sesleri (dış dosya yok)
+// Lost & Found — ses: tamamı tarayıcıda sentezlenen ortam sesleri ve nesne sesleri (dış dosya yok)
 import { Music, PLAYLIST } from './music.js';
 export class Audio {
   constructor() { this.on = false; this.ctx = null; this.loops = {}; this.vol = 0.8; }
@@ -62,7 +62,7 @@ export class Audio {
     }
   }
   // nesne sesleri (sürekli)
-  // V4.2: kaset, pikap ve radyo artık sentez ud/kanun ile makam ezgileri çalar (music.js)
+  // kaset, pikap ve radyo artık sentez ud/kanun ile makam ezgileri çalar (music.js)
   tape(play, which = 'kaset') { if (play) { this.bed('hiss', { type: 'highpass', f: 5200, gain: 0.012, wet: 0 }); if (this.music) this.music.play('tape', PLAYLIST[which][0], { tone: 'tape', gain: 0.17 }); } else { this.stop('tape', 0.2); this.stop('hiss', 0.2); } }
   vinyl(play) { if (play) { const L = PLAYLIST.pikap; this._rec = ((this._rec ?? -1) + 1) % L.length; if (this.music) this.music.play('vinyl', L[this._rec], { tone: 'vinyl', gain: 0.17 }); this.loop('crackle', () => { let alive = true; const go = () => { if (!alive) return; for (let i = 0; i < 4; i++) if (Math.random() < 0.5) this.burst(this.t + Math.random() * 0.1, 0.004, 0.06 + Math.random() * 0.08, 'highpass', 2500, 1, 0); setTimeout(go, 100); }; go(); return { g: this.ctx.createGain(), stop: () => (alive = false) }; }); } else { this.stop('vinyl', 0.4); this.stop('crackle', 0.1); } }
   radio(on, signal = 0, station = 0, speech = false) { if (!on) { this.stop('static', 0.3); this.stop('station', 0.3); this.stop('hum', 0.5); this._st = null; return; } this.loop('hum', () => { const o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.frequency.value = 100; g.gain.value = 0.006; o.connect(g); this.out(g, 0); o.start(); return { g, stop: () => o.stop() }; });

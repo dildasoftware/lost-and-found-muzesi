@@ -1,4 +1,4 @@
-// Lost & Found V2 — Dünya 3: Müze (traverten zemin, ahşap tavan, bronz vitrinler, beş salon ve Yaşayan Hafıza)
+// Lost & Found — Dünya 3: Müze (traverten zemin, ahşap tavan, bronz vitrinler, beş salon ve Yaşayan Hafıza)
 import { THREE, G, M, mesh, group, lerp, clamp, smooth, Q, visibleBox, gltf } from './core.js';
 import * as TX from './tex.js';
 const PI = Math.PI, TAU = PI * 2, V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -83,9 +83,9 @@ export async function buildMuseum(E, { base = 'assets/', objects = [], yieldFn =
   await yieldFn();
 
   await yieldFn();
-  // V3: salon kimlikleri — aynı koridor hissini kırmak için her salonun kendi zemini, duvarı ve imza nesnesi
+  // salon kimlikleri — aynı koridor hissini kırmak için her salonun kendi zemini, duvarı ve imza nesnesi
   identities(S, R, mats); await yieldFn();
-  // V4: lisanslı gerçek modeller (Khronos glTF Sample Assets) — Ev salonunda televizyona dönük iki berjer, hafıza masasında cam vazo
+  // lisanslı gerçek modeller (Khronos glTF Sample Assets) — Ev salonunda televizyona dönük iki berjer, hafıza masasında cam vazo
   R.obstacles = []; try { const chair = await gltf(base + 'models/ChairDamaskPurplegold.glb'); retint(chair); const zc = salonZ(2);
     [[-0.78, 0.25, PI + 0.22], [0.78, 0.25, PI - 0.22]].forEach(([x, dz, ry], i) => { const c = i ? chair.clone(true) : chair; c.position.set(x, 0.008, zc + dz); c.rotation.y = ry; c.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); S.add(c); R.obstacles.push({ x, z: zc + dz, r: 0.5 }); }); } catch (e) { console.warn('berjer', e); }
   await yieldFn();
@@ -93,7 +93,7 @@ export async function buildMuseum(E, { base = 'assets/', objects = [], yieldFn =
   await yieldFn();
   // yaşayan hafıza odası (en sonda)
   const hz = ZEND - 4.5; R.memoryZ = hz;
-  // V4: Yaşayan Hafıza — 9 m yüksekliğinde, tepeden gün ışığı alan açık renkli salon; bir duvarı meşe çıtalı, ortada yükselen kâğıt enstalasyonu
+  // Yaşayan Hafıza — 9 m yüksekliğinde, tepeden gün ışığı alan açık renkli salon; bir duvarı meşe çıtalı, ortada yükselen kâğıt enstalasyonu
   const MH = 9.2, z0 = ZEND + 0.15, z1 = ZEND - 9, ml = z0 - z1, mzc = (z0 + z1) / 2;
   const wallM = M.std('#ffffff', 0.9, 0, { map: TX.plaster({ base: '#ece3d3' }), emissive: '#efe5d3', emissiveIntensity: 0.12 });
   mesh(G.plane(HW * 2, MH), wallM, S, { pos: [0, MH / 2, z1], cast: false });
@@ -124,7 +124,7 @@ export async function buildMuseum(E, { base = 'assets/', objects = [], yieldFn =
 
   await yieldFn();
   // vitrinler
-  // V3: her salonun kendi dizilişi [salon, x, z, ön yön (ry)]. Ses: duvar boyunca stüdyo · İletişim: ortada ayırma masası + duvar
+  // her salonun kendi dizilişi [salon, x, z, ön yön (ry)]. Ses: duvar boyunca stüdyo · İletişim: ortada ayırma masası + duvar
   // Ev: halının çevresinde oturma odası, TV karşıda · Çocukluk: sokak gibi iki sıra · Bayram: avizenin altında ikram masası
   const F = PI / 2, plan = [[0, -3.0, 2.7, F], [0, 3.0, 1.5, -F], [0, -3.0, -1.6, F], [0, 3.0, -2.9, -F],
     [1, -0.8, 1.9, -F], [1, 0.8, 1.9, F], [1, -3.2, -1.9, F], [1, 0.0, -2.7, 0],
@@ -150,7 +150,7 @@ export async function buildMuseum(E, { base = 'assets/', objects = [], yieldFn =
   // tavandaki ray spotları: her vitrinin üstünde, ışığın geldiği yerde görünür armatür
   const canM = M.std('#151412', 0.45, 0.7), lensM = M.std('#000', 0.3, 0, { emissive: '#fff0d6', emissiveIntensity: 2.2 });
   for (const sl of R.slots) { const d = Math.sign(sl.pos.x), f = group(S, [sl.pos.x - d * 1.7, 4.36, sl.pos.z + 0.6]); f.lookAt(sl.pos.x, sl.pos.y + 0.12, sl.pos.z); mesh(G.cyl(0.006, 0.006, 0.18, 6), canM, S, { pos: [sl.pos.x - d * 1.7, 4.47, sl.pos.z + 0.6], cast: false }); const can = group(f); can.rotation.x = PI / 2; mesh(G.cyl(0.045, 0.055, 0.16, 20), canM, can, { cast: false }); mesh(G.disc(0.04, 20), lensM, can, { pos: [0, 0.081, 0], rot: [-PI / 2, 0, 0], cast: false }); }
-  { const rz0 = ZEND + 0.15, rz1 = 3, rl = rz1 - rz0; /* V4.1: raylar ana salonda biter, Yaşayan Hafıza'ya taşmaz */ for (const x of [-1.3, 1.3]) mesh(G.box(0.04, 0.03, rl), canM, S, { pos: [x, 4.54, (rz0 + rz1) / 2], cast: false }); }
+  { const rz0 = ZEND + 0.15, rz1 = 3, rl = rz1 - rz0; /* raylar ana salonda biter, Yaşayan Hafıza'ya taşmaz */ for (const x of [-1.3, 1.3]) mesh(G.box(0.04, 0.03, rl), canM, S, { pos: [x, 4.54, (rz0 + rz1) / 2], cast: false }); }
   const spot = new THREE.SpotLight('#ffe9cc', 0, 6, 0.38, 0.6, 1.2); spot.castShadow = Q.tier !== 'low'; spot.shadow.mapSize.set(1024, 1024); spot.shadow.bias = -0.0003; S.add(spot, spot.target);
   const spot2 = new THREE.SpotLight('#fff1dc', 0, 7, 0.5, 0.7, 1.2); S.add(spot2, spot2.target);
   R.lights = { sky, hemi, spot, spot2 };
@@ -166,7 +166,7 @@ export async function buildMuseum(E, { base = 'assets/', objects = [], yieldFn =
 }
 
 
-/* ---------------- V3 salon kimlikleri ---------------- */
+/* ---------------- salon kimlikleri ---------------- */
 function rep(t, x, y) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); t.needsUpdate = true; return t; }
 function checker() { return TX.label(512, 512, (c, w, h) => { const n = 8, q = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { c.fillStyle = (i + j) % 2 ? '#a65a43' : '#eadcc3'; c.fillRect(i * q, j * q, q, q); } c.strokeStyle = 'rgba(60,40,30,.35)'; c.lineWidth = 3; for (let i = 0; i <= n; i++) { c.beginPath(); c.moveTo(i * q, 0); c.lineTo(i * q, h); c.stroke(); c.beginPath(); c.moveTo(0, i * q); c.lineTo(w, i * q); c.stroke(); } TX.grainOn(c, w, h, 0.06, 5000, 9); }, { wrap: true }); }
 function facades(seed) { return TX.label(2048, 1024, (c, w, h) => { const cols = ['#e5c3ae', '#c7d6c2', '#efdcaa', '#c6d1e1', '#e8cdd3']; const r = TX.rng(seed); let x = 0; c.fillStyle = '#d9d0bf'; c.fillRect(0, 0, w, h);
@@ -186,7 +186,7 @@ function identities(S, R, mats) {
   const fl = (i, mat, w = 2 * HW - 0.7, d = SL - 1.0) => { const m = mesh(G.plane(w, d), mat, S, { pos: [0, 0.004, salonZ(i)], rot: [-PI / 2, 0, 0], cast: false }); m.receiveShadow = true; return m; };
   const wallMat = (i, mat) => { for (const sx of [-1, 1]) mesh(G.plane(SL - 0.6, HH - 0.5), mat, S, { pos: [sx * (HW - 0.02), (HH - 0.5) / 2 + 0.12, salonZ(i)], rot: [0, -sx * PI / 2, 0], cast: false }); };
   // Ses: koyu ceviz parke, bakır şerit, akustik çıtalar
-  { const wd0 = TX.wood({ base: '#7e5638', dark: '#58392a', light: '#9c7048', rings: 10, seed: 33, planks: 8 }); const t = rep(wd0.map.clone(), 3, 5); /* V4.1: koyu ceviz döşeme tahtası (parke dokusu müzede çok koyu kalıyordu) */ fl(0, M.std('#ffffff', 0.74, 0, { map: t, normalMap: rep(wd0.normalMap.clone(), 3, 5), envMapIntensity: 0.16 }));
+  { const wd0 = TX.wood({ base: '#7e5638', dark: '#58392a', light: '#9c7048', rings: 10, seed: 33, planks: 8 }); const t = rep(wd0.map.clone(), 3, 5); /* koyu ceviz döşeme tahtası (parke dokusu müzede çok koyu kalıyordu) */ fl(0, M.std('#ffffff', 0.74, 0, { map: t, normalMap: rep(wd0.normalMap.clone(), 3, 5), envMapIntensity: 0.16 }));
     const copper = M.brass(0.35, { color: '#b46a44' }); for (const sx of [-1, 1]) mesh(G.box(0.025, 0.04, SL - 0.8), copper, S, { pos: [sx * (HW - 0.03), 1.08, salonZ(0)], cast: false });
     const bat = new THREE.InstancedMesh(G.box(0.05, 1.5, 0.04), M.std('#5b3d27', 0.6), 2 * 30), o = new THREE.Object3D(); let k = 0;
     for (const sx of [-1, 1]) for (let j = 0; j < 30; j++) { o.position.set(sx * (HW - 0.04), 3.1, salonZ(0) + SL / 2 - 0.6 - j * 0.27); o.rotation.set(0, PI / 2, 0); o.updateMatrix(); bat.setMatrixAt(k++, o.matrix); } S.add(bat); }
@@ -217,5 +217,5 @@ function identities(S, R, mats) {
     const glow = new THREE.PointLight('#ffcf8e', 4, 7, 1.6); glow.position.set(0, -0.2, 0); ch.add(glow); }
 }
 
-// V4.1: berjerin mor kadifesi dokudan değil, malzemenin sheen/specular renginden geliyor; arşiv bordosuna çevrilir (altın desen ve ahşap korunur)
+// berjerin mor kadifesi dokudan değil, malzemenin sheen/specular renginden geliyor; arşiv bordosuna çevrilir (altın desen ve ahşap korunur)
 function retint(root) { root.traverse((o) => { const m = o.isMesh && o.material; if (!m || !m.isMeshPhysicalMaterial) return; if (m.sheen > 0 || (m.sheenColor && m.sheenColor.getHex() !== 0)) { m.sheenColor.set('#7a2f36'); m.sheenRoughness = Math.max(m.sheenRoughness, 0.55); } if (m.specularColor && m.specularColor.b > 1.2) m.specularColor.setRGB(1, 0.72, 0.62); m.needsUpdate = true; }); }

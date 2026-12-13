@@ -1,4 +1,4 @@
-// Lost & Found V2 — dönemsel nesneler (gerçek ölçüler, metre; taban y=0, ön yüz +z)
+// Lost & Found — dönemsel nesneler (gerçek ölçüler, metre; taban y=0, ön yüz +z)
 import { THREE, G, M, mesh, group, clamp, lerp, smooth, tween, ease, gltf } from './core.js';
 import * as TX from './tex.js';
 import { drawFront, drawBack, info as calInfo } from './takvim.js';

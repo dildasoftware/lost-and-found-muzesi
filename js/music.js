@@ -1,4 +1,4 @@
-// Lost & Found V4.2 — müze müziği: tarayıcıda sentezlenen ud ve kanun (Karplus-Strong telli çalgı modeli).
+// Lost & Found — müze müziği: tarayıcıda sentezlenen ud ve kanun (Karplus-Strong telli çalgı modeli).
 // Ezgiler bu müze için bestelendi (özgün, telifsiz); makam aralıkları AEU koma değerlerine yakın sentlerle çalınır.
 // İsteğe bağlı: assets/music/playlist.json varsa (ör. telifi bitmiş 1920'ler taş plak kayıtları) önce o dosyalar çalınır.
 

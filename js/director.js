@@ -1,4 +1,4 @@
-// Lost & Found V3 — kamera yönetmeni: tek hedef poz (birikme yok), rehberli duraklar, serbest keşif, lens kaydırma, uzak geçişte kısa karartma
+// Lost & Found — kamera yönetmeni: tek hedef poz (birikme yok), rehberli duraklar, serbest keşif, lens kaydırma, uzak geçişte kısa karartma
 import { THREE, clamp, lerp, store, visibleBox } from './core.js';
 import * as CORE from './core.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI;

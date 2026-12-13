@@ -1,4 +1,4 @@
-// Lost & Found V2 — inceleme sahnesi: nesne vitrinden çıkar, sürüklenerek döner, her nesnenin kendi etkileşimi vardır
+// Lost & Found — inceleme sahnesi: nesne vitrinden çıkar, sürüklenerek döner, her nesnenin kendi etkileşimi vardır
 import { THREE, M, G, mesh, group, tween, ease, lerp, clamp, smooth, visibleBox, Q, reducedMotion } from './core.js';
 import { PROGRAMS, playProgram, stopRadio } from './radyo.js';
 import * as O from './objects.js';

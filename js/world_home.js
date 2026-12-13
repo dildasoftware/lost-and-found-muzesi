@@ -1,4 +1,4 @@
-// Lost & Found V2 — Dünya 1: 1980'ler Türkiye'sinde bir salon (sabah ışığı, tül perde, büfe, kilim)
+// Lost & Found — Dünya 1: 1980'ler Türkiye'sinde bir salon (sabah ışığı, tül perde, büfe, kilim)
 import { THREE, G, M, mesh, group, lerp, clamp, smooth, Q } from './core.js';
 import * as TX from './tex.js';
 import * as O from './objects.js';

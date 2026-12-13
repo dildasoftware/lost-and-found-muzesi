@@ -1,4 +1,4 @@
-// Lost & Found V2 — Yaşayan Hafıza veri katmanı
+// Lost & Found — Yaşayan Hafıza veri katmanı
 // Varsayılan: yalnızca bu tarayıcıda (localStorage). AWS: API Gateway (HTTP API) → Lambda → DynamoDB için hazır bağdaştırıcı.
 // Paylaşımlı arşiv açıldığında gönderilen anılar "pending" (moderasyon bekliyor) durumunda kaydedilir, onaylananlar listelenir.
 import { store } from './core.js';

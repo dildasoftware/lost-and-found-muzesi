@@ -1,4 +1,4 @@
-// Lost & Found V2 — canlı film: tarayıcıda gerçek zamanlı oynayan 20 saniyelik açılış (eşleşen kesmeler, video değil)
+// Lost & Found — canlı film: tarayıcıda gerçek zamanlı oynayan 20 saniyelik açılış (eşleşen kesmeler, video değil)
 import { THREE, lerp, clamp, smooth, ease, tween, reducedMotion } from './core.js';
 import { photoMaterial, BUILDERS } from './objects.js';
 import * as TX from './tex.js';
@@ -13,7 +13,7 @@ export const SCENES = [
   { id: 'sm', t0: 13, t1: 16, cap: 'Bir çay daha, bir şeker daha.' },
   { id: 's5', t0: 16, t1: 20, cap: 'Bazı şeyler kaybolmaz. Sadece hatırlanmayı bekler.' }
 ];
-// V3 kurgusu: 20 saniyelik duvar saati, eski sahnelerin iç zamanına eşlenir; 13–16 arası yeni "anı kurgusu" (semaver buharı, bayram şekerleri)
+// Film kurgusu: 20 saniyelik duvar saati, eski sahnelerin iç zamanına eşlenir; 13–16 arası yeni "anı kurgusu" (semaver buharı, bayram şekerleri)
 const CUT = [[0, 3, 0, 4], [3, 6, 4, 8], [6, 9, 8, 12], [9, 13, 12, 16], [13, 16, null, null], [16, 20, 16, 20]];
 export function tauOf(t) { for (const [a, b, c, d] of CUT) if (t < b) return c == null ? 16 : c + ((t - a) / (b - a)) * (d - c); return t; }
 const PHOTO = { w: 0.09, h: 0.06, aspect: 1.5, fov: 40 };

@@ -58,7 +58,7 @@ python3 -m http.server 8000  # ya da: npx serve .
   `"pikap": [{"src": "assets/music/eser.mp3", "title": "Eser — Okuyan, 1925", "credit": "Kamu malı"}]`
 
 ## 6. Barındırmaya özgü notlar
-- Claude artifact sürümü: `https://claude.ai/artifact/Hqn1yPjzaMuUr3CyDfjbJe` (yalnızca sahibine açık; paylaşım claude.ai'den yapılır).
+- Canlı site: AWS Amplify Hosting — https://lost-and-found-muzesi.amplify.app (GitHub `main` dalına her push otomatik yayınlanır; ayarlar `amplify.yml`).
 - Artifact dışında `claude.use(...)` yoktur; `shared.js` bunu yakalar → ortak arşiv kapalı, anılar yalnızca yerelde, sesli okuma tarayıcının `speechSynthesis`'i ile.
 - `config.json` `{"memoryApi": ""}` — AWS API (bkz. `aws/`) bağlanırsa ortak arşiv oraya gider.
 

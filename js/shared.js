@@ -1,4 +1,4 @@
-// Lost & Found V3 — paylaşımlı Yaşayan Hafıza (Claude artifact veritabanı). Yoksa sessizce yerel moda düşer.
+// Lost & Found — paylaşımlı Yaşayan Hafıza (Claude artifact veritabanı). Yoksa sessizce yerel moda düşer.
 // Yazma: her ziyaretçi yalnızca kendi "submissions/<kimlik>" belgesine (en fazla 5 anı). Okuma: onaylı anılar "memories" (herkes),
 // bekleyenler yalnızca müze sahibi ve editörler. Sahibi "Onayla" deyince anı "memories" altına taşınır.
 const S = { db: null, user: null, me: null, ready: false, canWrite: null, admin: false, approved: [], pending: [], subs: [], listeners: new Set() };

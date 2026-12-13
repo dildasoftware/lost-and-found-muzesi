@@ -1,4 +1,4 @@
-// Lost & Found V3 — imza özellikleri: Nesnenin İki Hayatı, Hafıza Kartı, Jüri turu
+// Lost & Found — imza özellikleri: Nesnenin İki Hayatı, Hafıza Kartı, Jüri turu
 import { THREE, clamp, visibleBox, tween, ease, lerp } from './core.js';
 import * as CORE from './core.js';
 import * as TX from './tex.js';

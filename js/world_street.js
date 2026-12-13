@@ -1,4 +1,4 @@
-// Lost & Found V2 — Dünya 2: Mahalle sokağı, gün batımı (arnavut kaldırımı, cumbalı ahşap evler, fenerler)
+// Lost & Found — Dünya 2: Mahalle sokağı, gün batımı (arnavut kaldırımı, cumbalı ahşap evler, fenerler)
 import { THREE, G, M, mesh, group, gltf, lerp, clamp, smooth, Q } from './core.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import * as TX from './tex.js';

@@ -1,4 +1,4 @@
-// Lost & Found V2 — koleksiyon verisi (19 nesne, 5 salon)
+// Lost & Found — koleksiyon verisi (19 nesne, 5 salon)
 export const OBJECTS = [
   { id: 'kaset', name: 'Kaset', salon: 'ses', era: '1975–2000', from: 1975, to: 2000, inv: 'LF-1987-001', world: 'ev',
     short: 'Sevdiğimiz şarkıları radyodan bekleyip kaydettiğimiz C-90.',

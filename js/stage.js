@@ -1,4 +1,4 @@
-// Lost & Found V3 — bağımsız inceleme alanı: yumuşak fon, kaide, gerçek gölge, nesnenin dünyasına göre ışık
+// Lost & Found — bağımsız inceleme alanı: yumuşak fon, kaide, gerçek gölge, nesnenin dünyasına göre ışık
 import { THREE, G, M, mesh, group, visibleBox, clamp, Q } from './core.js';
 import * as TX from './tex.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);

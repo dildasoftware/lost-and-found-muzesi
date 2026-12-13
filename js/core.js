@@ -1,4 +1,4 @@
-// Lost & Found V2 — motor: renderer, sinematik son işleme, kalite seviyeleri, yükleyiciler, yardımcılar
+// Lost & Found — motor: renderer, sinematik son işleme, kalite seviyeleri, yükleyiciler, yardımcılar
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';

@@ -1,4 +1,4 @@
-// Lost & Found V4 (Living History) — uygulama: yükleme, canlı film, rehberli tur + serbest keşif + ayrı inceleme alanı, koleksiyon, zaman yolculuğu, yaşayan hafıza
+// Lost & Found — uygulama: yükleme, canlı film, rehberli tur + serbest keşif + ayrı inceleme alanı, koleksiyon, zaman yolculuğu, yaşayan hafıza
 import { THREE, Engine, Q, store, clamp, lerp, damp, smooth, ease, tween, updateTweens, visibleBox, reducedMotion, G, M, mesh, group, gltf } from './core.js';
 import * as TX from './tex.js';
 import * as O from './objects.js';
@@ -118,7 +118,7 @@ class App {
     await this.film.enterMuseum(this.museum, () => {}); this.startMuseum(); }
   fullscreen() { if (!this.touch || document.fullscreenElement) return; try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen({ navigationUI: 'hide' }); r && r.catch(() => {}); } catch {} }
   async goMuseumDirect() { this.fullscreen(); if (!this.ready) { $('#bMuseum').disabled = true; $('#bMuseum').textContent = 'Müze hazırlanıyor…'; this.announce('Müze hazırlanıyor, birkaç saniye sürebilir.'); await new Promise((r) => (this.waitMuseum = r)); } await this.audio.start(true); this.syncSound(); $('#gate').classList.add('gone'); setTimeout(() => ($('#gate').hidden = true), 900); this.cam.position.set(0, 1.62, -1.6); this.cam.lookAt(0, 1.5, -9); this.E.U.uFade.value = 0; this.startMuseum(); }
-  startMuseum() { this.mode = 'museum'; document.body.classList.remove('film', 'cta'); document.body.classList.add('museum'); this.onWorld('museum'); this.audio.scene('museum'); this.setScene('museum'); const D = this.director; D.pos.copy(this.cam.position); D.tgt.copy(this.cam.position.clone().add(V(0, 0, -1).applyQuaternion(this.cam.quaternion).multiplyScalar(6))); D.fov = this.cam.fov; this.tourI = -1; this.initWalk(); this.goEntrance(); /* V4.2: varsayılan kolay tur */ this.E.U.uSepia.value = 0; this.E.U.uFlash.value = 0; this.E.U.uFade.value = 0; this.E.U.uVig.value = 0.34; this.E.dof(false);
+  startMuseum() { this.mode = 'museum'; document.body.classList.remove('film', 'cta'); document.body.classList.add('museum'); this.onWorld('museum'); this.audio.scene('museum'); this.setScene('museum'); const D = this.director; D.pos.copy(this.cam.position); D.tgt.copy(this.cam.position.clone().add(V(0, 0, -1).applyQuaternion(this.cam.quaternion).multiplyScalar(6))); D.fov = this.cam.fov; this.tourI = -1; this.initWalk(); this.goEntrance(); /* varsayılan kolay tur */ this.E.U.uSepia.value = 0; this.E.U.uFlash.value = 0; this.E.U.uFade.value = 0; this.E.U.uVig.value = 0.34; this.E.dof(false);
     $('#hud').hidden = false; $('#nav').hidden = false; $('#modeChip').hidden = false; document.body.dataset.mode = this.director.mode; this.setChip(); if (!this._navBuilt) { this._navBuilt = true; this.buildNav(); } this.updateNav(); this.syncSound(); this.syncModeUI('guided'); this.announce('Müze girişindesiniz. Sağ ok ya da Sonraki düğmesiyle eserler arasında ilerleyin, Enter ile inceleyin. W ve S ile serbest yürüyüşe geçersiniz.'); this.showGuide(); }
   // ---------------- döngü ----------------
   loop() { requestAnimationFrame(this.loop); if (this.hidden) return; const raw = this.clock.getDelta(), dt = Math.min(0.1, raw); if (this.manual) return; this.frame(dt, raw); }
@@ -158,11 +158,11 @@ class App {
     const last = pts[pts.length - 1]; this.marker.position.set(last.x, 0.012, last.z); this.marker.material.opacity = 0.9; this.marker.userData.fade = false; this.marker.scale.setScalar(1);
     if (len > 16 && !CORE.reducedMotion) { D.fadeTo(() => { D.free.x = last.x; D.free.z = last.z + (slot == null ? 0 : 0); D.walkTo = null; D.onArrive(last); }); return; } if (CORE.reducedMotion && len > 3) { D.free.x = last.x; D.free.z = last.z; D.onArrive(last); return; } D.walkTo = pts[0]; }
   walkToStop(i) { const S = this.museum.slots, n = S.length; if (i < 0) return this.walkTo(0, -1.6, { slot: -1 }); if (i >= n) { const mz = this.museum.memoryZ; return this.walkTo(0.4, mz + 3.8, { slot: n }); } const s = S[i], f = s.front || V(-Math.sign(s.pos.x) || 1, 0, 0); const p = s.pos.clone().addScaledVector(f, 1.35); this.walkTo(p.x, p.z, { slot: i }); }
-  // V4.2: ilk ziyarette "Nasıl gezilir?" kartı (dokunmatik ve klavye için ayrı anlatım)
+  // ilk ziyarette "Nasıl gezilir?" kartı (dokunmatik ve klavye için ayrı anlatım)
   showGuide(force = false) { const g = $('#guide'); if (!g) return; if (!force) { try { if (localStorage.getItem('lf42-guide')) return; } catch {} } g.hidden = false; this._guideFrom = document.activeElement; setTimeout(() => $('#gStart').focus(), 60);
     const close = (then) => { g.hidden = true; try { localStorage.setItem('lf42-guide', '1'); } catch {} then && then(); };
     $('#gStart').onclick = () => close(() => this.goTo(0)); $('#gFree').onclick = () => close(() => this.setMode('free')); $('#gClose').onclick = () => close(); g.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } }; }
-  // V4.2: rehberli turdaki yakın çekimden serbest yürüyüşe geçerken vitrinin önüne, 1,35 m geriye çekil ve esere bak
+  // rehberli turdaki yakın çekimden serbest yürüyüşe geçerken vitrinin önüne, 1,35 m geriye çekil ve esere bak
   backOff() { const S = this.museum.slots, i = this.tourI, F = this.director.free; if (!(i >= 0 && i < S.length)) return; const s = S[i], f = s.front || V(-Math.sign(s.pos.x) || 1, 0, 0), dx = F.x - s.pos.x, dz = F.z - s.pos.z; if (Math.hypot(dx, dz) > 1.25) return;
     const p = s.pos.clone().addScaledVector(f, 1.35); F.x = p.x; F.z = p.z; F.yaw = Math.atan2(s.pos.x - p.x, -(s.pos.z - p.z)); F.pitch = -0.16; }
   syncPlay() { const b = $('#nPlay'); if (!b) return; b.setAttribute('aria-pressed', String(!!this.autoplay)); const t = b.querySelector('.tlab'); if (t) t.textContent = this.autoplay ? 'Duraklat' : 'Otomatik tur'; b.querySelector('.ic') && (b.querySelector('.ic').textContent = this.autoplay ? '❚❚' : '▶'); }
@@ -214,7 +214,7 @@ class App {
   // ---------------- rehberli keşif ----------------
   goEntrance(instant = false) { if (this.director.mode === 'free' && this.sceneName === 'museum') return this.walkToStop(-1); this.tourI = -1; this.director.mode = 'guided'; this.director.gFov = 44; this.director.setGoal(V(0, 1.62, -1.6), V(0, 1.5, -9), { fov: 44, instant }); this.updateNav(); }
   goSalon(i) { if (this.director.mode === 'free') { const k = i >= 5 ? this.museum.slots.length : this.museum.slots.findIndex((s) => s.salon === i); return this.walkToStop(k); } if (i >= 5) return this.goTo(this.museum.slots.length); const first = this.museum.slots.findIndex((s) => s.salon === i); this.goTo(first); }
-  // V4.1: keşif modunda harita/End/Yaşayan Hafıza bağlantısı yürüyerek götürür; rehberli turda kamera hareketi
+  // keşif modunda harita/End/Yaşayan Hafıza bağlantısı yürüyerek götürür; rehberli turda kamera hareketi
   go(i) { return this.director.mode === 'free' && this.sceneName !== 'stage' ? this.walkToStop(i) : this.goTo(i); }
   goTo(i, { instant = false, quiet = false } = {}) { const S = this.museum.slots, n = S.length; i = clamp(i, -1, n); if (i === -1) return this.goEntrance(instant); this.tourI = i; const D = this.director; if (D.mode !== 'guided' && this.sceneName !== 'stage') { D.mode = 'guided'; this.syncModeUI('guided'); }
     if (i === n) { const mz = this.museum.memoryZ; D.gFov = 58; D.setGoal(V(0.4, 1.6, mz + 3.8), V(0, 3.0, mz + 0.1), { fov: 58, instant }); }
@@ -224,7 +224,7 @@ class App {
     if (this.director.mode === 'free') { const base = this.near ? S.indexOf(this.near) : this.tourI; const ni = clamp(base + d, -1, n); if (ni === base) return; return this.walkToStop(ni); } let i = this.tourI; if (i < -1) i = -1; this.goTo(clamp(i + d, -1, n)); }
   setMode(m, { quiet = false } = {}) { const D = this.director; if (m === D.mode || this.sceneName === 'stage') return; if (m === 'free') { this.autoplay = false; this.syncPlay(); D.enterFree(); D.free.pitch = -0.05; this.backOff(); if (!quiet || !this._freeTold) this.toast(this.touch ? 'Serbest yürüyüş: zemine dokunun, oraya yürürsünüz. Tura dönmek için “Tur”.' : 'Serbest yürüyüş: W A S D yürü, sürükleyerek bak. Tura dönmek için T.'); this._freeTold = true; } else { D.mode = 'guided'; let best = 0, bd = 1e9; this.museum.slots.forEach((s, i) => { const d = s.pos.distanceTo(this.cam.position); if (d < bd) { bd = d; best = i; } }); this.goTo(best); }
     this.syncModeUI(m); }
-  // V4.1: kamera modu değiştiğinde (jüri turu gibi) arayüz de aynı modu göstersin
+  // kamera modu değiştiğinde (jüri turu gibi) arayüz de aynı modu göstersin
   syncModeUI(m = this.director.mode) { $$('#nMode button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === m))); document.body.dataset.mode = m; $('#nPlay').hidden = m !== 'guided'; this.canvas.style.cursor = m === 'free' ? 'grab' : 'default'; this.updateNav(); this.setChip(); }
   // ---------------- alt gezinme çubuğu ve müze planı ----------------
   buildNav() { $('#nPrev').onclick = () => this.step(-1); $('#nNext').onclick = () => this.step(1); $('#nInsp').onclick = () => { const free = this.director.mode === 'free', s = free ? this.near : this.curSlot(); if (s) this.inspect(s.id); else if (this.tourI >= this.museum.slots.length) this.nav('hafiza'); else if (free) this.walkToStop(Math.max(0, this.tourI + 1)); else this.goTo(0); };
@@ -349,7 +349,7 @@ export function textCard(o, s, { show = true } = {}) { const acts = (o.actions |
 class Panel {
   constructor(app) { this.app = app; this.el = $('#panel'); this.tok = 0; $('#pClose').onclick = () => app.closeInspect(); $('#pPrev').onclick = () => app.step(-1); $('#pNext').onclick = () => app.step(1);
     $$('#pTabs button').forEach((b) => (b.onclick = () => this.tab(b.dataset.t)));
-    // V4.2: "Sesli anlat" — ebeveyn ve çocuk birlikte dinlesin diye açık sekmedeki metni Türkçe okur
+    // "Sesli anlat" — ebeveyn ve çocuk birlikte dinlesin diye açık sekmedeki metni Türkçe okur
     $('#pRead').onclick = async () => { stopRadio(); const b = $('#pRead'); if (b.getAttribute('aria-pressed') === 'true') { stopSpeech(); b.setAttribute('aria-pressed', 'false'); b.lastChild.textContent = 'Sesli anlat'; return; } b.setAttribute('aria-pressed', 'true'); b.lastChild.textContent = 'Durdur'; const tok = this.tok; try { await speak($('#pName').textContent + '. ' + $('#pText').textContent); } catch {} if (tok === this.tok) { b.setAttribute('aria-pressed', 'false'); b.lastChild.textContent = 'Sesli anlat'; } };
     const V = { l: [-0.3, 0], r: [0.3, 0], u: [0, 0.18], d: [0, -0.18] }; $$('.viewctl button').forEach((b) => (b.onclick = () => { const ins = app.inspector, v = b.dataset.v; if (!ins.cur || ins.game) return; if (v === 'reset') ins.resetView(); else if (v === 'in') ins.orbit(0, 0, 0.82); else if (v === 'out') ins.orbit(0, 0, 1.2); else ins.orbit(...V[v]); }));
     $('#pSheet').onclick = () => this.sheet(this.el.classList.contains('collapsed')); }

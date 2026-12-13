@@ -1,4 +1,4 @@
-// Lost & Found V2 — prosedürel doku üreticileri (lisans sorunu olmayan, tarayıcıda üretilen PBR dokular)
+// Lost & Found — prosedürel doku üreticileri (lisans sorunu olmayan, tarayıcıda üretilen PBR dokular)
 import * as THREE from 'three';
 
 const cache = new Map();
@@ -199,7 +199,7 @@ export function label(w, h, draw, { srgb = true, wrap = false } = {}) { const c 
 export function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 export function grainOn(g, w, h, a = 0.05, n = 3000, seed = 7) { const r = rng(seed); for (let i = 0; i < n; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '0,0,0' : '255,255,255'},${r() * a})`; g.fillRect(r() * w, r() * h, 1.5, 1.5); } }
 
-// V3: kullanım izi — ince çizikler, parmak izi lekeleri, kenar aşınması. Kırmızı/yeşil/mavi aynı (pürüzlülük çarpanı);
+// kullanım izi — ince çizikler, parmak izi lekeleri, kenar aşınması. Kırmızı/yeşil/mavi aynı (pürüzlülük çarpanı);
 // yükseklik kanalından mikro normal haritası. kind: 'plastic' | 'metal' | 'glass' | 'paper'
 export function wear({ kind = 'plastic', seed = 1, size = 512 } = {}) { return memo('wear' + kind + seed, () => {
   const r = rng(seed * 31 + kind.length), c = cv(size, size), g = c.getContext('2d'), hc = cv(size, size), h = hc.getContext('2d');
