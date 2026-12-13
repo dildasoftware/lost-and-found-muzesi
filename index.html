@@ -269,6 +269,58 @@ body.touch .gsteps em.k,body:not(.touch) .gsteps em.t{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 body.rm *,body.rm *::before,body.rm *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+
+/* ---- Aile oyunu ---- */
+.g-kicker{font:600 .9rem var(--sans);color:var(--bordo);margin:0 0 .3rem}
+.g-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;max-width:760px}
+.g-mode{text-align:left;background:#fff8ec;border:1px solid var(--cizgi);border-radius:18px;padding:22px;min-height:44px;color:var(--komur);display:flex;flex-direction:column;gap:.4em;transition:border-color .2s,transform .2s}
+.g-mode b{font:400 1.7rem/1 var(--serif)}.g-mode span{color:var(--soluk)}
+.g-mode:hover,.g-mode:focus-visible{border-color:var(--bordo);transform:translateY(-2px)}
+.g-top{display:flex;align-items:center;gap:14px;max-width:980px;margin:0 0 22px}
+.g-counter{font:400 1.6rem var(--type,monospace);background:var(--komur);color:#f3e9d6;border-radius:6px;padding:.1em .45em;letter-spacing:.08em}
+.g-tape{flex:1;height:8px;border-radius:99px;background:var(--cizgi);overflow:hidden}.g-tape i{display:block;height:100%;background:var(--bordo);transition:width .5s var(--ease)}
+.g-score{font-weight:600;color:var(--bordo);min-width:3em;text-align:right}
+.g-stage{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:clamp(18px,4vw,48px);align-items:start;max-width:980px}
+.g-card{position:relative;aspect-ratio:1;perspective:1200px}
+.g-face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;transition:transform .7s var(--ease);overflow:hidden;box-shadow:0 12px 30px rgba(38,39,36,.16)}
+.g-front{background:#e9dfcc}.g-front img{width:100%;height:100%;object-fit:cover;display:block}
+.g-era{position:absolute;left:12px;bottom:12px;background:rgba(242,235,221,.92);border-radius:99px;padding:.2em .7em;font-size:.85rem}
+.g-back{transform:rotateY(180deg);background:#fff8ec;border:1px solid var(--cizgi);padding:24px;display:flex;flex-direction:column;justify-content:center;gap:.4em}
+.g-back b{font:400 2rem/1 var(--serif)}.g-back span{color:var(--bordo);font-size:.9rem}.g-back p{margin:.4em 0 0;color:var(--soluk)}
+.g-card.flip .g-front{transform:rotateY(-180deg)}.g-card.flip .g-back{transform:rotateY(0)}
+.g-q h3{font:400 clamp(1.8rem,3.5vw,2.6rem)/1.05 var(--serif);margin:0 0 18px;outline:none}
+.g-opts{display:grid;gap:10px}
+.g-opt{display:flex;align-items:center;gap:.8em;text-align:left;min-height:52px;padding:.7em 1em;border-radius:14px;border:1px solid var(--cizgi);background:#fff8ec;color:var(--komur);font-size:1.05rem;transition:background .2s,border-color .2s}
+.g-opt kbd{font:600 .8rem var(--sans);border:1px solid var(--cizgi);border-radius:6px;padding:.1em .45em;color:var(--soluk)}
+.g-opt:hover:not(:disabled){border-color:var(--bordo)}
+.g-opt.ok{background:#dfe8d6;border-color:#4f6b43}.g-opt.no{background:#f1d9d5;border-color:var(--bordo)}.g-opt:disabled{cursor:default}
+.g-verdict{font-weight:700;margin:16px 0 8px}.g-verdict.ok{color:#3e5a33}.g-verdict.no{color:var(--bordo)}
+.g-ask{background:var(--komur);color:#f3e9d6;border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.g-ask span{font-size:.85rem;color:#d6c39e;font-weight:600}.g-ask p{font:400 1.45rem/1.2 var(--serif);margin:.3em 0 .7em}
+.g-ask .btn.ghost{color:#f3e9d6;border-color:#8a7f6e}.g-ask .btn[aria-pressed=true]{background:#c9a24a;color:var(--komur);border-color:#c9a24a}
+.g-mem{font:italic 400 1.25rem var(--serif);color:var(--soluk);margin:0 0 14px}
+.g-big{font:400 2.2rem var(--serif);color:var(--bordo);margin:.2em 0}
+.g-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;max-width:980px}
+.g-list li{display:flex;align-items:center;gap:10px;background:#fff8ec;border:1px solid var(--cizgi);border-left:5px solid #4f6b43;border-radius:12px;padding:8px}
+.g-list li.no{border-left-color:var(--bordo)}.g-list img{width:48px;height:48px;border-radius:8px;object-fit:cover}.g-list span{flex:1}
+.btn.sm{min-height:36px;padding:.35em .8em;font-size:.9rem}
+.g-end{margin-top:22px}
+/* ---- Doğum günü yaprağı ---- */
+.bd-form{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 26px}
+.bd-form label{font-weight:600}.bd-form input{min-height:44px;font:500 1.1rem var(--sans);padding:.3em .7em;border:1px solid var(--cizgi);border-radius:10px;background:#fff8ec;color:var(--komur)}
+.bd-stage{display:grid;grid-template-columns:minmax(240px,400px) 1fr;gap:clamp(18px,4vw,48px);align-items:start;max-width:980px}
+.bd-leaf{position:relative;aspect-ratio:720/980;perspective:1400px}
+.bd-face{position:absolute;inset:0;backface-visibility:hidden;transition:transform .8s var(--ease);box-shadow:0 14px 34px rgba(38,39,36,.22);border-radius:3px;overflow:hidden}
+.bd-face canvas{width:100%;height:100%;display:block}
+.bd-back{transform:rotateX(180deg)}.bd-leaf.flip .bd-front{transform:rotateX(-180deg)}.bd-leaf.flip .bd-back{transform:rotateX(0)}
+.bd-front,.bd-back{transform-origin:50% 0}
+.bd-leaf.tear .bd-front{animation:bdTear .7s var(--ease)}
+@keyframes bdTear{0%{transform:translateY(-14px) rotate(-2deg);opacity:0}100%{transform:none;opacity:1}}
+#bdSum{font-size:1.1rem;line-height:1.6;margin:0 0 16px}.bd-btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.qr{float:right;margin:0 0 16px 24px;text-align:center;font-size:.9rem;color:var(--soluk)}.qr img{display:block;border-radius:10px;border:1px solid var(--cizgi);margin:0 auto 6px}
+@media (max-width:720px){.g-stage,.bd-stage{grid-template-columns:1fr}.g-card{max-width:300px;width:100%;margin:0 auto}.bd-leaf{max-width:320px;width:100%;margin:0 auto}.qr{float:none;margin:0 0 16px}}
+@media (prefers-reduced-motion:reduce){.g-face,.bd-face{transition:none}.bd-leaf.tear .bd-front{animation:none}}
+#topnav button{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -305,8 +357,10 @@ body.rm *,body.rm *::before,body.rm *::after{transition-duration:.01ms!important
   <nav id="topnav" aria-label="Ana bölümler">
     <button data-nav="muze" aria-current="page">Müze</button>
     <button data-nav="koleksiyon">Koleksiyon</button>
-    <button data-nav="zaman">Zaman Yolculuğu</button>
-    <button data-nav="hafiza">Yaşayan Hafıza</button>
+    <button data-nav="zaman" aria-label="Zaman Yolculuğu">Zaman</button>
+    <button data-nav="hafiza" aria-label="Yaşayan Hafıza">Hafıza</button>
+    <button data-nav="oyun" aria-label="Aile oyunu: Bu neydi?">Aile oyunu</button>
+    <button data-nav="dogum">Doğum günün</button>
     <button data-nav="juri">Jüri turu</button>
     <button data-nav="hakkinda">Hakkında</button>
     <button id="sound" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Ses açık</span></button>
@@ -436,9 +490,17 @@ body.rm *,body.rm *::before,body.rm *::after{transition-duration:.01ms!important
   <p class="small">Kart; yazdığınız anıyı ve bu ziyarette incelediğiniz nesneleri içerir. Bu cihazda üretilir, hiçbir yere gönderilmez.</p>
 </section>
 
+<section id="game" class="overlay" role="dialog" aria-modal="true" aria-labelledby="gmT" hidden>
+  <button class="x" data-close>Kapat</button>
+  <div class="wrap" id="gameRoot"></div>
+</section>
+<section id="bday" class="overlay" role="dialog" aria-modal="true" aria-labelledby="bdT" hidden>
+  <button class="x" data-close>Kapat</button>
+  <div class="wrap" id="bdayRoot"></div>
+</section>
 <section id="credits" class="overlay" role="dialog" aria-modal="true" aria-labelledby="crT" hidden>
   <button class="x" data-close>Kapat</button>
-  <div class="wrap"><h2 id="crT" tabindex="-1">Hakkında</h2><p class="intro">Lost & Found, gündelik hayattan kaybolan nesneleri tarayıcıda gerçek zamanlı çizilen 3D sahnelerle yeniden yaşatan bir dijital müze denemesidir. Film, ev, sokak, müze ve on dokuz nesnenin on sekizi kodla üretildi; dokular ve sesler de tarayıcıda sentezleniyor.</p>
+  <div class="wrap"><figure class="qr"><img src="assets/qr.svg" alt="lost-and-found-muzesi.amplify.app adresine götüren QR kod" width="148" height="148"><figcaption>Telefonunla okut,<br>müzeyi cebinde gez.</figcaption></figure><h2 id="crT" tabindex="-1">Hakkında</h2><p class="intro">Lost & Found, gündelik hayattan kaybolan nesneleri tarayıcıda gerçek zamanlı çizilen 3D sahnelerle yeniden yaşatan bir dijital müze denemesidir. Film, ev, sokak, müze ve on dokuz nesnenin on sekizi kodla üretildi; dokular ve sesler de tarayıcıda sentezleniyor.</p>
   <dl><dt>3D motor</dt><dd>three.js r170 (MIT lisansı)</dd><dt>Teneke araba modeli</dt><dd>Khronos glTF Sample Models, ToyCar. Lisans: CC0</dd><dt>Berjer modeli</dt><dd>"Chair Damask Purplegold", Eric Chadwick (Khronos glTF Sample Assets). Lisans: CC BY 4.0. Dokular küçültüldü ve WebP'ye çevrildi.</dd><dt>Cam vazo modeli</dt><dd>"Glass Vase Flowers", Eric Chadwick ve Rico Cilliers (Khronos glTF Sample Assets). Lisans: CC0. Dokular küçültüldü.</dd><dt>Film klipleri ve tanıtım filmi</dt><dd>Sitenin kendi 3D sahnelerinden kare kare çizildi; dış görüntü kullanılmadı.</dd><dt>Sokak feneri modeli</dt><dd>Old Wooden Street Light, Microsoft ve sbtron. Lisans: CC0</dd><dt>Işık haritaları (HDR)</dt><dd>Poly Haven: St Fagans Interior, Venice Sunset, Studio Small 03. Lisans: CC0</dd><dt>Yazı karakterleri</dt><dd>Instrument Serif, Instrument Sans, Caveat, VT323, Courier Prime. Lisans: SIL Open Font License</dd><dt>Markalar</dt><dd>Nesnelerin üzerindeki marka ve etiketler kurgusaldır.</dd><dt>Ses ve müzik</dt><dd>Tüm sesler ve melodiler Web Audio ile tarayıcıda sentezlenir; dış ses dosyası kullanılmaz.</dd></dl>
   </div>
 </section>

@@ -3,7 +3,9 @@
 Kaset, pikap, yaprak takvim, jetonlu telefon… Hayatımızdan sessizce çekilen eşyaların tarayıcıda gezilen 3B müzesi.
 Ebeveynler çocuklarına "eskiden bu vardı" diye anlatabilsin, gösterebilsin, dokundurabilsin diye tasarlandı.
 
-**🔗 Canlı site (AWS Amplify):** _yayına alınınca buraya eklenecek_
+**🔗 Canlı site (AWS Amplify):** https://lost-and-found-muzesi.amplify.app
+
+<img src="assets/qr.svg" alt="Siteyi telefonda açmak için QR kod" width="140">
 
 ![Lost & Found ekran görüntüsü](thumb.jpg)
 
@@ -18,7 +20,10 @@ Ebeveynler çocuklarına "eskiden bu vardı" diye anlatabilsin, gösterebilsin, 
 | Lambalı radyo | Kadranı çevirip istasyon arayın |
 | Yaprak takvim | Yaprağı koparın, arkasını okuyun (isimler, menü, fıkra) |
 | Jetonlu telefon, mektup, kartpostal, semaver, gaz lambası, misket, topaç… | Her birinin kendi küçük hareketi |
+| Lambalı radyo istasyonları | Ajans haberleri, saz heyeti, Arkası Yarın tarzı radyo tiyatrosu, Çocuk Saati (bu müze için yazılmış canlandırmalar) |
 | Yaşayan Hafıza | Kendi anınızı bırakın, anı kartını indirin |
+| **Aile oyunu: "Bu neydi?"** | Çocuk tahmin eder, büyük anlatır: 7 soru, hikâye yıldızları, unvanlar |
+| **Doğum günün** | Doğduğunuz günün eski takvim yaprağını oluşturup indirin |
 
 **Nasıl gezilir?**
 - **Rehberli tur** (varsayılan): `→` / `←` ya da ekrandaki `›` düğmesiyle eserden esere geçin, `Enter` ile inceleyin, `Esc` ile çıkın.

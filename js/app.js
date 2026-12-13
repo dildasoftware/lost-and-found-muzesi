@@ -15,6 +15,9 @@ import * as CORE from './core.js';
 import { installExtras } from './extras.js';
 import { applyWear } from './wear.js';
 import { Shared, stopSpeech, speak } from './shared.js';
+import { stopRadio } from './radyo.js';
+import { Game } from './oyun.js';
+import { Birthday } from './dogumgunu.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI;
@@ -299,10 +302,12 @@ class App {
   nav(where) { if (this.mode !== 'museum') return; $('#topnav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); this.closeDrawers(); $$('#topnav [data-nav]').forEach((b) => b.toggleAttribute('aria-current', false)); const cur = $(`#topnav [data-nav=${where}]`); cur && cur.setAttribute('aria-current', 'page');
     if (where === 'juri') { this.closeOverlays(); return this.startJury && this.startJury(); }
     if (where === 'muze') { this.closeOverlays(); if (this.inspector.open) this.closeInspect(); return; }
+    if (where === 'oyun') { this.openOverlay('#game'); (this.game = this.game || new Game(this, $('#gameRoot'))).open(); return; }
+    if (where === 'dogum') { this.openOverlay('#bday'); (this.bday = this.bday || new Birthday(this, $('#bdayRoot'))).open(); return; }
     if (where === 'koleksiyon') return this.openOverlay('#collection'); if (where === 'zaman') return this.openOverlay('#timeline'); if (where === 'hakkinda') { this.openOverlay('#credits'); return; }
     if (where === 'hafiza') { this.closeOverlays(); if (this.inspector.open) this.closeInspect(); this.go(this.museum.slots.length); setTimeout(() => this.openOverlay('#memory'), 700); } }
   openOverlay(sel) { this.closeOverlays(); if (sel === '#collection') this.renderCollection(); if (sel === '#timeline') this.renderTimeline(); const o = $(sel); o.hidden = false; document.body.classList.add('overlay-open'); requestAnimationFrame(() => o.classList.add('in')); const f = o.querySelector('h2'); f && f.focus({ preventScroll: true }); this._ov = sel; }
-  closeOverlays() { const was = document.body.classList.contains('overlay-open'); $$('.overlay, .sheet').forEach((o) => { o.classList.remove('in'); o.hidden = true; }); document.body.classList.remove('overlay-open'); if (was) { $$('#topnav [data-nav]').forEach((b) => b.toggleAttribute('aria-current', b.dataset.nav === 'muze')); $$('#topnav [data-nav=muze]').forEach((b) => b.setAttribute('aria-current', 'page')); } }
+  closeOverlays() { const was = document.body.classList.contains('overlay-open'); this.game && this.game.close(); $$('.overlay, .sheet').forEach((o) => { o.classList.remove('in'); o.hidden = true; }); document.body.classList.remove('overlay-open'); if (was) { $$('#topnav [data-nav]').forEach((b) => b.toggleAttribute('aria-current', b.dataset.nav === 'muze')); $$('#topnav [data-nav=muze]').forEach((b) => b.setAttribute('aria-current', 'page')); } }
   renderCollection() { if (this._colDone) return; this._colDone = true; const g = $('#colGrid'); g.innerHTML = '';
     for (const o of OBJECTS) { const s = SALONS.find((x) => x.id === o.salon); const li = document.createElement('li'); li.className = 'card'; li.dataset.salon = o.salon;
       li.innerHTML = textCard(o, s); const b = li.querySelector('.show'); b.onclick = () => { this.closeOverlays(); this.inspect(o.id); }; g.appendChild(li); } }
@@ -344,7 +349,7 @@ class Panel {
   constructor(app) { this.app = app; this.el = $('#panel'); this.tok = 0; $('#pClose').onclick = () => app.closeInspect(); $('#pPrev').onclick = () => app.step(-1); $('#pNext').onclick = () => app.step(1);
     $$('#pTabs button').forEach((b) => (b.onclick = () => this.tab(b.dataset.t)));
     // V4.2: "Sesli anlat" — ebeveyn ve çocuk birlikte dinlesin diye açık sekmedeki metni Türkçe okur
-    $('#pRead').onclick = async () => { const b = $('#pRead'); if (b.getAttribute('aria-pressed') === 'true') { stopSpeech(); b.setAttribute('aria-pressed', 'false'); b.lastChild.textContent = 'Sesli anlat'; return; } b.setAttribute('aria-pressed', 'true'); b.lastChild.textContent = 'Durdur'; const tok = this.tok; try { await speak($('#pName').textContent + '. ' + $('#pText').textContent); } catch {} if (tok === this.tok) { b.setAttribute('aria-pressed', 'false'); b.lastChild.textContent = 'Sesli anlat'; } };
+    $('#pRead').onclick = async () => { stopRadio(); const b = $('#pRead'); if (b.getAttribute('aria-pressed') === 'true') { stopSpeech(); b.setAttribute('aria-pressed', 'false'); b.lastChild.textContent = 'Sesli anlat'; return; } b.setAttribute('aria-pressed', 'true'); b.lastChild.textContent = 'Durdur'; const tok = this.tok; try { await speak($('#pName').textContent + '. ' + $('#pText').textContent); } catch {} if (tok === this.tok) { b.setAttribute('aria-pressed', 'false'); b.lastChild.textContent = 'Sesli anlat'; } };
     const V = { l: [-0.3, 0], r: [0.3, 0], u: [0, 0.18], d: [0, -0.18] }; $$('.viewctl button').forEach((b) => (b.onclick = () => { const ins = app.inspector, v = b.dataset.v; if (!ins.cur || ins.game) return; if (v === 'reset') ins.resetView(); else if (v === 'in') ins.orbit(0, 0, 0.82); else if (v === 'out') ins.orbit(0, 0, 1.2); else ins.orbit(...V[v]); }));
     $('#pSheet').onclick = () => this.sheet(this.el.classList.contains('collapsed')); }
   sheet(open) { this.el.classList.toggle('collapsed', !open); $('#pSheet').setAttribute('aria-expanded', String(open)); $('#pSheet').textContent = open ? 'Paneli daralt' : 'Paneli genişlet'; }
@@ -355,6 +360,7 @@ class Panel {
     const S = this.app.museum.slots, i = S.indexOf(e.slot), pv = S[i - 1], nx = S[i + 1]; $('#pPrev').disabled = !pv; $('#pNext').disabled = !nx; $('#pPrev span').textContent = pv ? BY_ID[pv.id].name : ''; $('#pNext span').textContent = nx ? BY_ID[nx.id].name : '';
     $('#pPrev').setAttribute('aria-label', pv ? 'Önceki nesne: ' + BY_ID[pv.id].name : 'Önceki nesne yok'); $('#pNext').setAttribute('aria-label', nx ? 'Sonraki nesne: ' + BY_ID[nx.id].name : 'Sonraki nesne yok');
     this.el.scrollTop = 0; requestAnimationFrame(() => this.el.classList.add('in')); setTimeout(() => $('#pName').focus({ preventScroll: true }), 50); this.app.lastSlot = e.slot; }
+  stopRead() { const b = $('#pRead'); if (!b || b.getAttribute('aria-pressed') !== 'true') return; stopSpeech(); b.setAttribute('aria-pressed', 'false'); b.lastChild.textContent = 'Sesli anlat'; }
   close() { const t = ++this.tok; this.el.classList.remove('in'); stopSpeech(); const rb = $('#pRead'); if (rb) { rb.setAttribute('aria-pressed', 'false'); rb.lastChild.textContent = 'Sesli anlat'; } setTimeout(() => { if (t === this.tok) this.el.hidden = true; }, 320); }
   lock(on) { this.el.setAttribute('aria-busy', String(!!on)); $$('#pActs button, #pExtra button, .viewctl button, #pLife button', this.el).forEach((b) => (b.disabled = !!on)); }
   tab(t) { const m = this.cur.meta; $$('#pTabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === t))); $('#pText').textContent = t === 'story' ? m.story : t === 'memory' ? '“' + m.memory + '”' : m.today; }

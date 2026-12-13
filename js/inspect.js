@@ -1,5 +1,6 @@
 // Lost & Found V2 — inceleme sahnesi: nesne vitrinden çıkar, sürüklenerek döner, her nesnenin kendi etkileşimi vardır
 import { THREE, M, G, mesh, group, tween, ease, lerp, clamp, smooth, visibleBox, Q, reducedMotion } from './core.js';
+import { PROGRAMS, playProgram, stopRadio } from './radyo.js';
 import * as O from './objects.js';
 import { dirtTex } from './world_street.js';
 import { buildStage } from './stage.js';
@@ -36,7 +37,7 @@ export class Inspector {
     dir.gPos.copy(pos); dir.gTgt.copy(o.c); dir.refreshShift(); if (instant) dir.snap(); }
   orbit(daz, del, zoom = 1) { if (!this.cur) return; this.orb.az += daz; this.orb.el += del; this.orb.r *= zoom; this.applyOrbit(false); }
   cleanup() { const a = this.app.audio, id = this.cur && this.cur.id, api = this.cur && this.cur.obj.api; if (a) { a.tape(false); a.vinyl(false); a.radio(false); a.dialTone(false); a.ringback(false); } stopSpeech();
-    try { if (id === 'radyoteyp') api.act('stop'); if (id === 'pikap' && api.playing) api.stop(); if (id === 'lambaliradyo' && api.on) api.power(false); if (id === 'tv' && api.on) api.power(false); if (id === 'telefon') api.setLift(0); } catch {} this.pencil && (this.pencil.visible = false); this.lastMode = null; }
+    try { if (id === 'radyoteyp') api.act('stop'); if (id === 'pikap' && api.playing) api.stop(); if (id === 'lambaliradyo') { stopRadio(); if (api.on) api.power(false); } if (id === 'tv' && api.on) api.power(false); if (id === 'telefon') api.setLift(0); } catch {} this.pencil && (this.pencil.visible = false); this.lastMode = null; }
   // ------- giriş -------
   pick(e) { const r = this.app.canvas.getBoundingClientRect(); this.v2.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); this.ray.setFromCamera(this.v2, this.app.cam); const root = this.game ? this.game.group : this.cur.obj.g; const hits = this.ray.intersectObject(root, true); return hits.find((h) => h.object.visible) || null; }
   down(e) { if (!this.cur || this.busy) return false; this.moved = 0; const h = this.pick(e);
@@ -51,7 +52,7 @@ export class Inspector {
     if (!this.drag && !this.game && (Math.abs(this.orb.vaz) > 1e-4 || Math.abs(this.orb.vel) > 1e-4)) { this.orb.vaz *= 0.88; this.orb.vel *= 0.88; this.orbit(this.orb.vaz, this.orb.vel); }
     api.update && api.update(dt, cam); const tk = TICK[this.cur.id]; tk && tk(this, dt); if (this.game) this.game.update(dt); }
   // ------- eylemler (eski nesneye ait gecikmiş eylemler token ile reddedilir) -------
-  action(name, hit) { const id = this.cur && this.cur.id; if (!id || this.busy) return; const f = ACT[id]; if (f) f(this, name, hit); this.app.markUsed && this.app.markUsed(id, name); }
+  action(name, hit) { const id = this.cur && this.cur.id; if (!id || this.busy) return; this.app.panel.stopRead && this.app.panel.stopRead(); const f = ACT[id]; if (f) f(this, name, hit); this.app.markUsed && this.app.markUsed(id, name); }
   note(text) { this.app.panel.note(text); }
   startDial(e, h) { const api = this.cur.obj.api; if (api.st.lift < 0.5) { ACT.telefon(this, 'lift'); } const lp = api.dial.worldToLocal(h.point.clone()); const k = api.holeAt(lp); if (k < 0 || api.st.returning) return; const c = api.dial.getWorldPosition(V()).project(this.app.cam), r = this.app.canvas.getBoundingClientRect(); this.dialDrag = { k, cx: r.left + (c.x + 1) / 2 * r.width, cy: r.top + (1 - c.y) / 2 * r.height, last: null, rot: 0 }; this.dialDrag.last = Math.atan2(-(e.clientY - this.dialDrag.cy), e.clientX - this.dialDrag.cx); this.app.audio && this.app.audio.dialTone(false); }
   moveDial(e) { const d = this.dialDrag, a = Math.atan2(-(e.clientY - d.cy), e.clientX - d.cx); let da = d.last - a; while (da > PI) da -= 2 * PI; while (da < -PI) da += 2 * PI; d.last = a; d.rot = Math.max(0, d.rot + da); const atStop = this.cur.obj.api.drag(d.k, d.rot); if (atStop && !d.ticked) { d.ticked = true; this.app.sfx('click'); } }
@@ -63,7 +64,7 @@ export class Inspector {
 }
 
 const TICK = {
-  lambaliradyo: (ins) => { const api = ins.cur.obj.api; ins.app.audio && api.on && ins.app.audio.radio(true, api.signal, api.station); },
+  lambaliradyo: (ins) => { const api = ins.cur.obj.api; ins.app.audio && api.on && ins.app.audio.radio(true, api.signal, api.station, PROGRAMS[api.station].kind === 'speech'); },
   radyoteyp: (ins) => { const api = ins.cur.obj.api, m = api.st.mode; if (ins.lastMode !== m) { ins.lastMode = m; ins.app.audio && ins.app.audio.tape(m === 'play', 'radyoteyp'); if (m === 'play') setTimeout(() => { const mu = ins.app.audio && ins.app.audio.music; if (mu && ins.lastMode === 'play') ins.note(mu.title('tape')); }, 400); if (m === 'ff' || m === 'rew') ins.app.sfx('ratchet', { n: 10 }); } ins.app.panel.progress(api.progress(), api.st.side); },
   tv: (ins) => { const api = ins.cur.obj.api; if (api.on && api.mode === 1) ins.app.renderLive(api); },
   kaset: (ins, dt) => { if (ins.rewinding) { const api = ins.cur.obj.api; api.pA = api.pA - dt * 0.12; api.update(dt, -1, 0.5); if (ins.pencil) ins.pencil.rotation.z += dt * 9; } }
@@ -85,7 +86,12 @@ const ACT = {
       const hub = api.hubs[0]; hub.add(ins.pencil); ins.pencil.position.set(0, 0, 0); ins.pencil.visible = true; ins.rewinding = true; ins.app.sfx('ratchet', { n: 30 }); const tok = ins.token; setTimeout(() => { ins.rewinding = false; if (tok !== ins.token) return; if (ins.pencil) ins.pencil.visible = false; ins.note('Kaset başa sarıldı. Pil harcamamak için hep böyle yapardık.'); }, 2200); } },
   radyoteyp(ins, n) { const api = ins.cur.obj.api; if (n === 'vol' || n === 'tune') return; if (n === 'story') { api.act('play'); return tellStory(ins); } const m = api.act(n === 'eject' ? 'eject' : n); ins.app.sfx('key'); if (n === 'eject') ins.note('Kapak açıldı, kaset çevrildi: şimdi ' + (api.st.side === 'A' ? 'B' : 'A') + ' yüzü.'); },
   pikap(ins, n) { const api = ins.cur.obj.api, a = ins.app.audio; if (api.playing) { api.stop(); a && a.vinyl(false); } else { api.play().then(() => { if (!a) return; a.vinyl(true); if (a.music) ins.note(a.music.title('vinyl')); }); } },
-  lambaliradyo(ins, n) { const api = ins.cur.obj.api; if (n === 'power') { api.power(!api.on); ins.app.sfx('click'); if (api.on) ins.note('Lambalar ısınıyor…'); else ins.app.audio && ins.app.audio.radio(false); } else if (n === 'tune') { if (!api.on) { api.power(true); } const nx = api.step(); ins.app.sfx('click'); const PR = ['Sabah programı', 'Öğle saz heyeti', 'Akşam fasılı', 'Gece taksimleri']; const k = Math.max(0, [0.12, 0.36, 0.58, 0.83].indexOf(nx)); const mu = ins.app.audio && ins.app.audio.music; ins.note(`♪ ${Math.round(530 + nx * 1070)} kHz · ${PR[k]}${mu ? ' · ' + mu.radioTitle(k) : ''}`); } },
+  lambaliradyo(ins, n) { const api = ins.cur.obj.api, a = ins.app.audio; ins.app.panel.stopRead && ins.app.panel.stopRead();
+    const tuneTo = (nx) => { const k = Math.max(0, [0.12, 0.36, 0.58, 0.83].indexOf(nx)), P = PROGRAMS[k], mu = a && a.music, tok = ins.token;
+      ins.note(`📻 ${Math.round(530 + nx * 1070)} kHz · ${P.name}${P.kind === 'music' && mu ? ' · ' + mu.radioTitle(k) : ' (canlandırma)'}`);
+      stopRadio(); if (P.kind === 'speech') setTimeout(() => { if (tok === ins.token && api.on && api.station === k) playProgram(k, (t) => tok === ins.token && api.on && api.station === k && ins.note('📻 “' + t + '”')); }, 1000); };
+    if (n === 'power') { const was = api.on; api.power(!was); ins.app.sfx('click'); if (!was) { ins.note('Lambalar ısınıyor…'); const tok = ins.token; setTimeout(() => { if (tok !== ins.token || !api.on) return; tuneTo(api.step()); }, 1600); } else { stopRadio(); a && a.radio(false); } }
+    else if (n === 'tune') { if (!api.on) api.power(true); const nx = api.step(); ins.app.sfx('click'); tuneTo(nx); } },
   mektup(ins, n) { const api = ins.cur.obj.api; if (n === 'crack' || (!api.st.cracked && n !== 'read')) { api.crack(); ins.app.sfx('crack'); return; } if (n === 'open' || api.st.open < 0.9) { tween(0.9, (e) => api.setOpen(e)); ins.app.sfx('paper'); return; } if (n === 'read' || n === 'letter') { tween(0.9, (e) => api.setPull(e)); ins.app.sfx('paper'); setTimeout(() => ins.app.readLetter(), 700); } },
   async telefon(ins, n) { const api = ins.cur.obj.api, a = ins.app.audio; if (n === 'lift') { const up = api.st.lift < 0.5; await tween(0.6, (e) => api.setLift(up ? e : 1 - e)); ins.app.sfx('thump'); a && a.dialTone(up); if (!up) { a && a.ringback(false); ins.digits = ''; ins.app.panel.dial(''); } return; } },
   jeton(ins, n, hit) { if (n === 'pocket') return pocket(ins); const api = ins.cur.obj.api; let i = 1; if (hit) api.coins.forEach((c, j) => { let o = hit.object; while (o) { if (o === c) i = j; o = o.parent; } }); api.drop(i); setTimeout(() => ins.app.sfx('coin'), 150); },
