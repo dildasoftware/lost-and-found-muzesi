@@ -68,11 +68,11 @@ export class Director {
 // Kamera her zaman vitrinin dışında kalır; hedef nesnenin kendi merkezidir.
 export function stopPose(dir, slot, obj) {
   const b = visibleBox(obj.g), c = b.getCenter(V()), sz = b.getSize(V());
-  const r = Math.max(sz.x, sz.z) / 2, half = Math.max(r * 1.45, 0.1), hh = Math.max(sz.y * 0.8, 0.09);
+  const r = Math.max(sz.x, sz.z) / 2, half = Math.max(r * 1.18, 0.09), hh = Math.max(sz.y * 0.7, 0.08);
   const outside = Math.hypot((slot.w || 0.66) / 2, (slot.d || 0.6) / 2) + 0.5;
   const fit = dir.fitDistance(half, hh, 0, 1.22), dist = clamp(fit, outside, 3.2);
   // küçük nesne: kamera vitrinin dışında kalır, kadrajı odak uzaklığı daraltarak doldururuz (en az 18°)
-  const fov = fit < dist ? clamp(2 * Math.atan(Math.tan(dir.gFov * PI / 360) * fit / dist) * 180 / PI, 18, dir.gFov) : dir.gFov;
+  const fov = fit < dist ? clamp(2 * Math.atan(Math.tan(dir.gFov * PI / 360) * fit / dist) * 180 / PI, 15, dir.gFov) : dir.gFov;
   // vitrinin ön yüzünden ±22° yana: girişe (z+) yakın olan, eşitse koridor ortasına yakın olan, başka vitrine girmeyen aday seçilir
   const f = slot.front || V(-Math.sign(slot.pos.x) || 1, 0, 0), el = 0.27, others = (dir.app.museum ? dir.app.museum.slots : []).filter((o) => o !== slot);
   let best = null, bs = -1e9; for (const a of [0.38, -0.38]) { const cx = f.x * Math.cos(a) - f.z * Math.sin(a), cz = f.x * Math.sin(a) + f.z * Math.cos(a);

@@ -162,7 +162,7 @@ export function makeRecordPlayer() {
 export function makeTubeRadio() {
   const g = new THREE.Group(); g.name = 'lambaliradyo';
   const W = 0.46, H = 0.29, D = 0.21, wd = TX.wood({ base: '#5a3519', dark: '#2c170a', light: '#8a5630', rings: 10, seed: 8 });
-  mesh(G.rbox(W, H, D, 0.03), M.phys({ color: '#ffffff', map: wd.map, normalMap: wd.normalMap, roughness: 0.38, clearcoat: 0.8, clearcoatRoughness: 0.18 }), g, { pos: [0, H / 2, 0] });
+  mesh(G.rbox(W, H, D, 0.03), M.phys({ color: '#e9c7a6', map: wd.map, normalMap: wd.normalMap, roughness: 0.68, specularIntensity: 0.45, clearcoat: 0.3, clearcoatRoughness: 0.25, envMapIntensity: 0.55 }), g, { pos: [0, H / 2, 0] });
   const f = D / 2, brass = M.brass(0.35);
   mesh(G.plane(0.25, 0.175), M.fabric('#6a4b33', '#d8b679', { map: TX.weave({ a: '#5c4330', b: '#b99555' }) }), g, { pos: [-0.085, H * 0.56, f + 0.001], cast: false });
   for (const x of [-0.15, -0.085, -0.02]) mesh(G.rbox(0.012, 0.18, 0.01, 0.004), M.phys({ color: '#ffffff', map: wd.map, roughness: 0.35, clearcoat: 0.8 }), g, { pos: [x, H * 0.56, f + 0.006] });
@@ -362,7 +362,7 @@ export function makePostcard() {
 export function makeTV() {
   const g = new THREE.Group(); g.name = 'tv';
   const W = 0.62, H = 0.47, D = 0.44, wd = TX.wood({ base: '#6d4426', dark: '#3a2112', light: '#9b6a3f', rings: 26, seed: 9 });
-  mesh(G.rbox(W, H, D, 0.03), M.phys({ color: '#ffffff', map: wd.map, normalMap: wd.normalMap, roughness: 0.4, clearcoat: 0.55, clearcoatRoughness: 0.3 }), g, { pos: [0, H / 2, 0] });
+  mesh(G.rbox(W, H, D, 0.03), M.phys({ color: '#e9c7a6', map: wd.map, normalMap: wd.normalMap, roughness: 0.72, specularIntensity: 0.45, clearcoat: 0.22, clearcoatRoughness: 0.28, envMapIntensity: 0.55 }), g, { pos: [0, H / 2, 0] });
   mesh(G.rbox(0.42, 0.34, 0.2, 0.04), M.std('#2a211b', 0.7), g, { pos: [0, 0.21, -D / 2 - 0.08] });
   const f = D / 2; mesh(G.rbox(W - 0.024, H - 0.024, 0.016, 0.012), M.std('#2b2420', 0.55, 0.1), g, { pos: [0, H / 2, f - 0.002] });
   const SW = 0.43, SH = 0.33, sx = -0.055, sy = H / 2 + 0.005;
@@ -427,33 +427,51 @@ export function makeTeaGlass({ fill = 0.8 } = {}) {
 }
 export function makeSamovar() {
   const g = new THREE.Group(); g.name = 'semaver';
-  const brass = M.brass(0.3, { normalMap: TX.hammered(), normalScale: new THREE.Vector2(0.3, 0.3), color: '#b48c52' }), wood = M.std('#2b1a10', 0.45);
-  mesh(G.lathe([[0, 0], [0.078, 0], [0.081, 0.006], [0.072, 0.012], [0.052, 0.02], [0.046, 0.03], [0.05, 0.046]], 64), brass, g);
-  mesh(G.lathe([[0.05, 0.046], [0.086, 0.062], [0.11, 0.1], [0.122, 0.16], [0.119, 0.22], [0.101, 0.27], [0.076, 0.298], [0.061, 0.31], [0.07, 0.318], [0.073, 0.326], [0.056, 0.333], [0.04, 0.337]], 72), brass, g);
-  for (let k = 0; k < 10; k++) { const a = k / 10 * TAU; mesh(G.cyl(0.002, 0.006, 0.02, 8), brass, g, { pos: [Math.cos(a) * 0.068, 0.335, Math.sin(a) * 0.068] }); }
-  mesh(G.cyl(0.03, 0.034, 0.03, 40), brass, g, { pos: [0, 0.352, 0] });
-  for (const s of [-1, 1]) { const h = group(g, [s * 0.118, 0.235, 0], [0, s > 0 ? 0 : PI, 0]); mesh(G.torus(0.032, 0.0045, 10, 32, PI), brass, h, { rot: [0, 0, -PI / 2] }); mesh(G.cyl(0.0065, 0.0065, 0.04, 16), wood, h, { pos: [0.032, 0, 0] }); }
-  const tap = group(g, [0, 0.135, 0.11]);
+  // dikey yivli (oluklu) gövde için normal haritası: klasik Türk semaverlerindeki dövme dilimler
+  const flute = TX.memo('semaver-flute', () => { const c = TX.cv(512, 64), x = c.getContext('2d'); for (let i = 0; i < 512; i++) { const t = (i / 512) * 18 * TAU, n = Math.sign(Math.sin(t)) * Math.pow(Math.abs(Math.sin(t)), 0.6); x.fillStyle = `rgb(${Math.round(128 + n * 92)},128,255)`; x.fillRect(i, 0, 1, 64); } const t = TX.tex(c, { srgb: false }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; });
+  const brass = M.brass(0.26, { normalMap: TX.hammered(), normalScale: new THREE.Vector2(0.25, 0.25), color: '#bf9558' }), wood = M.std('#2b1a10', 0.45);
+  const fluted = M.brass(0.24, { normalMap: flute, normalScale: new THREE.Vector2(2.2, 2.2), color: '#c39a5c' });
+  const dark = M.brass(0.42, { color: '#7a5a32' });
+  // tepsi (damlalık): semaver ve bardak aynı yuvarlak pirinç tepsinin üstünde durur
+  const TY = 0.008; mesh(G.lathe([[0, 0], [0.205, 0], [0.214, 0.004], [0.222, 0.012], [0.218, 0.013], [0.205, 0.006], [0, 0.006]], 80), M.brass(0.42, { normalMap: TX.hammered(), normalScale: new THREE.Vector2(0.5, 0.5), color: '#c9a266' }), g, { pos: [0, 0, 0.07] });
+  const body = group(g, [0, TY, 0]);
+  // dört bilye ayak + kare taban + boğaz
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(G.sph(0.011, 16, 12), dark, body, { pos: [sx * 0.052, 0.009, sz * 0.052] });
+  mesh(G.rbox(0.13, 0.012, 0.13, 0.004), brass, body, { pos: [0, 0.021, 0] });
+  mesh(G.lathe([[0, 0.027], [0.06, 0.027], [0.063, 0.032], [0.05, 0.04], [0.044, 0.05], [0.05, 0.058]], 64), brass, body);
+  // gövde: geniş omuzlu, yivli; üst ve alt kuşaklarda düz bantlar
+  mesh(G.lathe([[0.05, 0.058], [0.086, 0.07], [0.108, 0.098]], 72), brass, body);
+  mesh(G.lathe([[0.108, 0.098], [0.12, 0.14], [0.124, 0.18], [0.12, 0.22], [0.104, 0.262]], 96), fluted, body);
+  mesh(G.lathe([[0.104, 0.262], [0.084, 0.29], [0.066, 0.306], [0.064, 0.312], [0.072, 0.318], [0.074, 0.326], [0.058, 0.333], [0.04, 0.337]], 72), brass, body);
+  for (const [y, r] of [[0.098, 0.109], [0.262, 0.105], [0.18, 0.1255]]) mesh(G.torus(r, 0.0026, 8, 96), dark, body, { pos: [0, y, 0], rot: [PI / 2, 0, 0] });
+  // taç: baca ağzındaki dişli halka
+  for (let k = 0; k < 12; k++) { const a = k / 12 * TAU; mesh(G.cyl(0.0018, 0.005, 0.022, 8), brass, body, { pos: [Math.cos(a) * 0.068, 0.338, Math.sin(a) * 0.068] }); mesh(G.sph(0.0035, 8, 6), brass, body, { pos: [Math.cos(a) * 0.068, 0.35, Math.sin(a) * 0.068] }); }
+  mesh(G.cyl(0.03, 0.034, 0.03, 40), brass, body, { pos: [0, 0.352, 0] });
+  // kulplar: tahta tutamaklı
+  for (const s of [-1, 1]) { const h = group(body, [s * 0.124, 0.215, 0], [0, s > 0 ? 0 : PI, 0]); mesh(G.torus(0.032, 0.0045, 10, 32, PI), brass, h, { rot: [0, 0, -PI / 2] }); mesh(G.cyl(0.0068, 0.0068, 0.04, 16), wood, h, { pos: [0.032, 0, 0] }); mesh(G.sph(0.008, 12, 8), dark, h, { pos: [0, 0.032, 0] }); mesh(G.sph(0.008, 12, 8), dark, h, { pos: [0, -0.032, 0] }); }
+  // musluk: gövdeye bağlanan rozet + süslü vana
+  mesh(G.cyl(0.016, 0.016, 0.008, 24), dark, body, { pos: [0, 0.135, 0.113], rot: [PI / 2, 0, 0] });
+  const tap = group(body, [0, 0.135, 0.114]);
   mesh(G.tube([[0, 0, 0], [0, 0.004, 0.03], [0, -0.002, 0.06], [0, -0.022, 0.072]], 0.0065, 32, 12), brass, tap);
-  const valve = group(tap, [0, 0.008, 0.032]); mesh(G.cyl(0.0075, 0.0075, 0.014, 20), brass, valve); const key = group(valve, [0, 0.01, 0]); mesh(G.box(0.036, 0.004, 0.009), brass, key, { act: 'pour' }); mesh(G.sph(0.006, 16, 10), brass, key, { pos: [0.018, 0, 0], act: 'pour' });
+  const valve = group(tap, [0, 0.008, 0.032]); mesh(G.cyl(0.0075, 0.0075, 0.014, 20), brass, valve); const key = group(valve, [0, 0.01, 0]); mesh(G.box(0.036, 0.004, 0.009), brass, key, { act: 'pour' }); mesh(G.sph(0.006, 16, 10), brass, key, { pos: [0.018, 0, 0], act: 'pour' }); mesh(G.sph(0.006, 16, 10), brass, key, { pos: [-0.018, 0, 0], act: 'pour' });
   // demlik
-  const pot = group(g, [0, 0.367, 0]); const decor = TX.label(1024, 256, (c, w, h) => { c.fillStyle = '#f5f1e8'; c.fillRect(0, 0, w, h); c.fillStyle = '#2d4f8a'; for (let x = 20; x < w; x += 128) { for (let k = 0; k < 5; k++) { c.beginPath(); c.ellipse(x + Math.cos(k * 1.256) * 22, 128 + Math.sin(k * 1.256) * 22, 14, 22, k * 1.256, 0, TAU); c.fill(); } c.fillStyle = '#c9a24a'; c.beginPath(); c.arc(x, 128, 10, 0, TAU); c.fill(); c.fillStyle = '#2d4f8a'; } c.fillStyle = '#c9a24a'; c.fillRect(0, 20, w, 8); c.fillRect(0, h - 28, w, 8); }, { wrap: true });
+  const pot = group(body, [0, 0.367, 0]); const decor = TX.label(1024, 256, (c, w, h) => { c.fillStyle = '#f5f1e8'; c.fillRect(0, 0, w, h); c.fillStyle = '#2d4f8a'; for (let x = 20; x < w; x += 128) { for (let k = 0; k < 5; k++) { c.beginPath(); c.ellipse(x + Math.cos(k * 1.256) * 22, 128 + Math.sin(k * 1.256) * 22, 14, 22, k * 1.256, 0, TAU); c.fill(); } c.fillStyle = '#c9a24a'; c.beginPath(); c.arc(x, 128, 10, 0, TAU); c.fill(); c.fillStyle = '#2d4f8a'; } c.fillStyle = '#c9a24a'; c.fillRect(0, 20, w, 8); c.fillRect(0, h - 28, w, 8); }, { wrap: true });
   const por = M.ceramic('#ffffff', { map: decor });
   mesh(G.lathe([[0, 0], [0.034, 0], [0.048, 0.016], [0.056, 0.038], [0.052, 0.062], [0.038, 0.074], [0.032, 0.078]], 64), por, pot);
   mesh(G.lathe([[0.034, 0.078], [0.036, 0.082], [0.03, 0.09], [0.012, 0.095], [0.008, 0.1], [0.0105, 0.106], [0, 0.109]], 48), M.ceramic('#ffffff'), pot);
   mesh(G.tube([[0.05, 0.03, 0], [0.072, 0.045, 0], [0.085, 0.07, 0], [0.098, 0.082, 0]], 0.0065, 32, 10), M.ceramic('#ffffff'), pot, { rot: [0, -PI / 2, 0] });
   mesh(G.torus(0.024, 0.0045, 10, 24, PI * 1.2), M.ceramic('#ffffff'), pot, { pos: [0, 0.042, -0.06], rot: [0, PI / 2, PI * 0.4] });
   // bardak ve akış
-  const glass = makeTeaGlass({ fill: 0.0 }); glass.g.position.set(0, 0, 0.182); g.add(glass.g);
-  const streamM = M.liquid('#9a2d08', 0.02); const stream = mesh(G.cyl(0.0017, 0.0019, 1, 12, true), streamM, g, { pos: [0, 0.09, 0.182], cast: false }); stream.visible = false; stream.userData.noBox = true;
+  const glass = makeTeaGlass({ fill: 0.0 }); glass.g.position.set(0, 0.006, 0.182); g.add(glass.g);
+  const streamM = M.liquid('#9a2d08', 0.02); const stream = mesh(G.cyl(0.0017, 0.0019, 1, 12, true), streamM, g, { pos: [0, 0.09 + TY, 0.182], cast: false }); stream.visible = false; stream.userData.noBox = true;
   const steamT = TX.label(128, 128, (c) => { const gr = c.createRadialGradient(64, 64, 4, 64, 64, 62); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 128, 128); });
-  const steam = []; for (let i = 0; i < 7; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: steamT, transparent: true, opacity: 0, depthWrite: false })); s.scale.setScalar(0.03); s.position.set(0, 0.11, 0.182); s.userData.noBox = true; g.add(s); steam.push({ s, t: i / 7 }); }
+  const steam = []; for (let i = 0; i < 7; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: steamT, transparent: true, opacity: 0, depthWrite: false })); s.scale.setScalar(0.03); s.position.set(0, 0.11 + TY, 0.182); s.userData.noBox = true; g.add(s); steam.push({ s, t: i / 7 }); }
   let pouring = false, hot = 0;
   const api = { glass, get pouring() { return pouring; },
     async pour() { if (pouring) return; pouring = true; await tween(0.4, (e) => { key.rotation.y = e * PI / 2; }); stream.visible = true; const l0 = glass.api.level, l1 = l0 > 0.7 ? 0.05 : 0.82;
-      if (l1 < l0) { glass.api.set(0.05); } await tween(2.4, (e) => { const lv = lerp(Math.min(l0, 0.05), l1, e); glass.api.set(lv); const top = 0.113, bot = lerp(0.008, 0.085, lv) + 0.0052; stream.scale.y = top - bot; stream.position.y = (top + bot) / 2; }, { ease: ease.lin });
+      if (l1 < l0) { glass.api.set(0.05); } await tween(2.4, (e) => { const lv = lerp(Math.min(l0, 0.05), l1, e); glass.api.set(lv); const top = 0.113 + TY, bot = lerp(0.008, 0.085, lv) + 0.0052 + 0.006; stream.scale.y = top - bot; stream.position.y = (top + bot) / 2; }, { ease: ease.lin });
       stream.visible = false; await tween(0.4, (e) => { key.rotation.y = (1 - e) * PI / 2; }); pouring = false; hot = 1; },
-    update(dt) { hot = Math.max(0, hot - dt * 0.05); steam.forEach((o) => { o.t = (o.t + dt * 0.22) % 1; o.s.position.set(Math.sin(o.t * 9 + o.s.id) * 0.008, 0.105 + o.t * 0.12, 0.182); o.s.scale.setScalar(0.02 + o.t * 0.05); o.s.material.opacity = Math.sin(o.t * PI) * 0.35 * Math.max(hot, pouring ? 0.6 : 0); }); }
+    update(dt) { hot = Math.max(0, hot - dt * 0.05); steam.forEach((o) => { o.t = (o.t + dt * 0.22) % 1; o.s.position.set(Math.sin(o.t * 9 + o.s.id) * 0.008, 0.105 + TY + o.t * 0.12, 0.182); o.s.scale.setScalar(0.02 + o.t * 0.05); o.s.material.opacity = Math.sin(o.t * PI) * 0.35 * Math.max(hot, pouring ? 0.6 : 0); }); }
   };
   g.userData.size = 0.6; return { g, api };
 }

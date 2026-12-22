@@ -23,10 +23,17 @@ function vitrine(parent, pos, ry, { w = 0.66, d = 0.62, ph = 0.92, gh = 0.56, gl
   const g = group(parent, pos, [0, ry, 0]);
   mesh(G.rbox(w, ph, d, 0.006), mats.plinth || mats.trav, g, { pos: [0, ph / 2, 0] });
   mesh(G.box(w + 0.02, 0.06, d + 0.02), mats.bronzeDark, g, { pos: [0, 0.03, 0] });
-  mesh(G.box(w + 0.012, 0.012, d + 0.012), mats.linen || mats.bronze, g, { pos: [0, ph + 0.006, 0] });
-  if (glass) { mesh(G.box(w - 0.01, gh, d - 0.01), M.shell({ envMapIntensity: 1.2, side: THREE.FrontSide }), g, { pos: [0, ph + 0.012 + gh / 2, 0], cast: false });
-    const e = 0.008; for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(G.box(e, gh, e), mats.bronze, g, { pos: [sx * (w - 0.01) / 2, ph + 0.012 + gh / 2, sz * (d - 0.01) / 2] });
-    for (const sz of [-1, 1]) mesh(G.box(w - 0.01, e, e), mats.bronze, g, { pos: [0, ph + 0.012 + gh, sz * (d - 0.01) / 2] }); for (const sx of [-1, 1]) mesh(G.box(e, e, d - 0.01), mats.bronze, g, { pos: [sx * (w - 0.01) / 2, ph + 0.012 + gh, 0] });
+  // kaide üstü: ince bronz kenar içinde gömme kumaş tabla (müze vitrinlerindeki keçe/keten kaplama); açık renkli eserler zeminden ayrışır
+  mesh(G.box(w + 0.012, 0.012, d + 0.012), mats.bronzeDark, g, { pos: [0, ph + 0.006, 0] });
+  mesh(G.box(w - 0.004, 0.004, d - 0.004), mats.plinth || mats.trav, g, { pos: [0, ph + 0.012, 0] });
+  mesh(G.box(w - 0.07, 0.012, d - 0.07), mats.deck || mats.linen || mats.bronze, g, { pos: [0, ph + 0.012, 0] });
+  if (glass) { const gw = w - 0.01, gd = d - 0.01, y0 = ph + 0.014, cy = y0 + gh / 2;
+    mesh(G.box(gw, gh, gd), M.shell({ envMapIntensity: 1.9, side: THREE.FrontSide }), g, { pos: [0, cy, 0], cast: false });
+    mesh(G.box(gw - 0.002, gh - 0.002, gd - 0.002), mats.glassBody, g, { pos: [0, cy, 0], cast: false, recv: false });
+    // cam kenarları: kalın camın yeşilimsi kesit çizgisi (koyu dikmeler yerine) + tabanda ince gölge boşluğu
+    const e = 0.006, gm = mats.glassEdge; for (const sx of [-1, 1]) for (const sz of [-1, 1]) mesh(G.box(e, gh, e), gm, g, { pos: [sx * gw / 2, cy, sz * gd / 2], cast: false, recv: false });
+    for (const sz of [-1, 1]) mesh(G.box(gw, e, e), gm, g, { pos: [0, y0 + gh, sz * gd / 2], cast: false, recv: false }); for (const sx of [-1, 1]) mesh(G.box(e, e, gd), gm, g, { pos: [sx * gw / 2, y0 + gh, 0], cast: false, recv: false });
+    mesh(G.box(gw + 0.004, 0.006, gd + 0.004), mats.bronzeDark, g, { pos: [0, y0 - 0.001, 0], cast: false });
   }
   return { g, top: ph + 0.012 };
 }
@@ -39,6 +46,9 @@ export async function buildMuseum(E, { base = 'assets/', objects = [], yieldFn =
   const ZEND = Z0 - SL * SALONS.length, LEN = -ZEND + 12;
   const tr = TX.travertine({ rep: [HW * 2 / 2.4, LEN / 2.4] });
   const mats = { plinth: M.std('#ffffff', 0.78, 0, { map: TX.plaster({ base: '#e6dccb' }) }), trav: M.phys({ color: '#ffffff', map: TX.travertine({ rep: [0.6, 0.6], seed: 12 }).map, roughness: 0.5 }), bronze: M.brass(0.32, { color: '#a98250' }), bronzeDark: M.std('#4a3a28', 0.45, 0.85), diffuser: M.std('#000', 1, 0, { emissive: '#fff4e2', emissiveIntensity: 1.6 }), linen: M.std('#ffffff', 0.92, 0, { map: (() => { const t = TX.weave({ a: '#b9aa92', b: '#d3c7b2', seed: 83 }).clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(16, 16); t.needsUpdate = true; return t; })() }) };
+  mats.deck = M.std('#ffffff', 0.97, 0, { map: (() => { const t = TX.speckle({ base: '#685a4b', amt: 0.1, seed: 93 }).clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 2); t.needsUpdate = true; return t; })(), envMapIntensity: 0.12 });
+  mats.glassBody = M.std('#dfece6', 0.05, 0, { transparent: true, opacity: 0.04, depthWrite: false, envMapIntensity: 1.4 });
+  mats.glassEdge = M.std('#b9d4c9', 0.12, 0, { transparent: true, opacity: 0.6, depthWrite: false, envMapIntensity: 1.6 });
   R.mats = mats;
   await yieldFn();
   // zemin (cilalı traverten), duvarlar, tavan
@@ -168,7 +178,11 @@ export async function buildMuseum(E, { base = 'assets/', objects = [], yieldFn =
 
 /* ---------------- salon kimlikleri ---------------- */
 function rep(t, x, y) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); t.needsUpdate = true; return t; }
-function checker() { return TX.label(512, 512, (c, w, h) => { const n = 8, q = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { c.fillStyle = (i + j) % 2 ? '#a65a43' : '#eadcc3'; c.fillRect(i * q, j * q, q, q); } c.strokeStyle = 'rgba(60,40,30,.35)'; c.lineWidth = 3; for (let i = 0; i <= n; i++) { c.beginPath(); c.moveTo(i * q, 0); c.lineTo(i * q, h); c.stroke(); c.beginPath(); c.moveTo(0, i * q); c.lineTo(w, i * q); c.stroke(); } TX.grainOn(c, w, h, 0.06, 5000, 9); }, { wrap: true }); }
+function checker() { return TX.label(1024, 1024, (c, w, h) => { const n = 8, q = w / n, r = TX.rng(77); c.fillStyle = '#8f8576'; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const terra = (i + j) % 2, v = 0.94 + r() * 0.1; const base = terra ? [168, 96, 72] : [232, 219, 196]; c.fillStyle = `rgb(${base.map((x) => Math.round(x * v)).join(',')})`; c.fillRect(i * q + 3, j * q + 3, q - 6, q - 6);
+    // karonun içindeki hafif bulut deseni ve köşe aşınması
+    for (let k = 0; k < 6; k++) { c.fillStyle = `rgba(${terra ? '90,40,25' : '150,130,100'},${0.04 + r() * 0.05})`; c.beginPath(); c.ellipse(i * q + r() * q, j * q + r() * q, q * (0.12 + r() * 0.25), q * (0.08 + r() * 0.2), r() * 3, 0, 6.3); c.fill(); } }
+  TX.grainOn(c, w, h, 0.05, 9000, 9); }, { wrap: true }); }
 function facades(seed) { return TX.label(2048, 1024, (c, w, h) => { const cols = ['#e5c3ae', '#c7d6c2', '#efdcaa', '#c6d1e1', '#e8cdd3']; const r = TX.rng(seed); let x = 0; c.fillStyle = '#d9d0bf'; c.fillRect(0, 0, w, h);
     while (x < w) { const hw = 360 + r() * 160, col = cols[Math.floor(r() * cols.length)], top = 120 + r() * 120; c.fillStyle = col; c.fillRect(x, top, hw, h - top); c.fillStyle = 'rgba(0,0,0,.08)'; c.fillRect(x, top, hw, 18); c.fillRect(x + hw - 6, top, 6, h - top);
       for (let k = 0; k < 2; k++) { const wx = x + 50 + k * (hw - 190), wy = top + 110; c.fillStyle = '#f6f1e6'; c.fillRect(wx - 8, wy - 8, 106, 166); c.fillStyle = '#3c4a52'; c.fillRect(wx, wy, 90, 150); c.fillStyle = '#f6f1e6'; c.fillRect(wx + 42, wy, 6, 150); c.fillRect(wx, wy + 60, 90, 6); c.fillStyle = 'rgba(255,255,255,.18)'; c.fillRect(wx + 6, wy + 6, 30, 50); }
@@ -186,12 +200,12 @@ function identities(S, R, mats) {
   const fl = (i, mat, w = 2 * HW - 0.7, d = SL - 1.0) => { const m = mesh(G.plane(w, d), mat, S, { pos: [0, 0.004, salonZ(i)], rot: [-PI / 2, 0, 0], cast: false }); m.receiveShadow = true; return m; };
   const wallMat = (i, mat) => { for (const sx of [-1, 1]) mesh(G.plane(SL - 0.6, HH - 0.5), mat, S, { pos: [sx * (HW - 0.02), (HH - 0.5) / 2 + 0.12, salonZ(i)], rot: [0, -sx * PI / 2, 0], cast: false }); };
   // Ses: koyu ceviz parke, bakır şerit, akustik çıtalar
-  { const wd0 = TX.wood({ base: '#7e5638', dark: '#58392a', light: '#9c7048', rings: 10, seed: 33, planks: 8 }); const t = rep(wd0.map.clone(), 3, 5); /* koyu ceviz döşeme tahtası (parke dokusu müzede çok koyu kalıyordu) */ fl(0, M.std('#ffffff', 0.74, 0, { map: t, normalMap: rep(wd0.normalMap.clone(), 3, 5), envMapIntensity: 0.16 }));
+  { const wd0 = TX.wood({ base: '#7e5638', dark: '#58392a', light: '#9c7048', rings: 10, seed: 33, planks: 8 }); const t = rep(wd0.map.clone(), 3, 5); /* koyu ceviz döşeme tahtası (parke dokusu müzede çok koyu kalıyordu) */ fl(0, M.std('#f4d6b6', 0.86, 0, { map: t, normalMap: rep(wd0.normalMap.clone(), 3, 5), envMapIntensity: 0.07 }));
     const copper = M.brass(0.35, { color: '#b46a44' }); for (const sx of [-1, 1]) mesh(G.box(0.025, 0.04, SL - 0.8), copper, S, { pos: [sx * (HW - 0.03), 1.08, salonZ(0)], cast: false });
     const bat = new THREE.InstancedMesh(G.box(0.05, 1.5, 0.04), M.std('#5b3d27', 0.6), 2 * 30), o = new THREE.Object3D(); let k = 0;
     for (const sx of [-1, 1]) for (let j = 0; j < 30; j++) { o.position.set(sx * (HW - 0.04), 3.1, salonZ(0) + SL / 2 - 0.6 - j * 0.27); o.rotation.set(0, PI / 2, 0); o.updateMatrix(); bat.setMatrixAt(k++, o.matrix); } S.add(bat); }
   // İletişim: pişmiş toprak-krem karo, posta gözleri
-  { fl(1, M.std('#ffffff', 0.62, 0, { map: rep(checker(), 9, 9) }));
+  { fl(1, M.std('#ffffff', 0.55, 0, { map: rep(checker(), 5.5, 5), envMapIntensity: 0.22 }));
     const cab = group(S, [HW - 0.2, 0, salonZ(1) - 0.7], [0, -PI / 2, 0]); const wood = M.std('#ffffff', 0.55, 0, { map: TX.wood({ base: '#7a5032', rings: 9, seed: 77 }).map }); const W = 2.0, H = 1.5, D = 0.32, y0 = 0.95;
     mesh(G.box(W, H, 0.02), wood, cab, { pos: [0, y0 + H / 2, -D / 2] }); for (let i = 0; i <= 6; i++) mesh(G.box(0.025, H, D), wood, cab, { pos: [-W / 2 + i * W / 6, y0 + H / 2, 0] }); for (let j = 0; j <= 4; j++) mesh(G.box(W, 0.025, D), wood, cab, { pos: [0, y0 + j * H / 4, 0] });
     const env = M.std('#ffffff', 0.85, 0, { map: TX.label(256, 160, (c, w, h) => { c.drawImage(TX.paperCanvas(256, 160, { base: '#efe3c8', seed: 4, age: 0.4 }), 0, 0); c.strokeStyle = 'rgba(113,59,50,.7)'; c.lineWidth = 3; c.strokeRect(190, 14, 50, 60); c.fillStyle = '#22356B'; c.font = '600 26px Caveat'; c.fillText('Elazığ', 30, 110); }) });

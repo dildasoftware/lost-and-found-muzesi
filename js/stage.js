@@ -13,7 +13,7 @@ export function buildStage() {
   fon.userData.noAO = true; fon.renderOrder = -1; fon.frustumCulled = false; S.add(fon);
   const floorM = M.std('#d6cab4', 0.92, 0, { map: TX.plaster({ base: '#d6cab4' }) }); const floor = mesh(new THREE.CircleGeometry(30, 64), floorM, S, { rot: [-Math.PI / 2, 0, 0], cast: false }); floor.receiveShadow = true;
   const plinth = group(S); const trav = TX.travertine({ rep: [0.5, 0.5], seed: 31 });
-  const body = mesh(G.cyl(1, 1, 1, 72), M.phys({ color: '#efe7da', map: trav.map, normalMap: trav.normalMap, roughness: 0.42, clearcoat: 0.3 }), plinth, { pos: [0, 0.5, 0] });
+  const body = mesh(G.cyl(1, 1, 1, 72), M.phys({ color: '#efe7da', map: trav.map, normalMap: trav.normalMap, roughness: 0.62, clearcoat: 0.12, clearcoatRoughness: 0.45 }), plinth, { pos: [0, 0.5, 0] });
   const ring = mesh(G.torus(1, 0.012, 8, 96), M.brass(0.3, { color: '#b08c5a' }), plinth, { rot: [Math.PI / 2, 0, 0] });
   const key = new THREE.DirectionalLight('#fff0db', 2.6); key.castShadow = true; key.shadow.mapSize.set(Q.tier === 'low' ? 1024 : 2048, Q.tier === 'low' ? 1024 : 2048); key.shadow.bias = -0.0003; key.shadow.normalBias = 0.01; S.add(key, key.target);
   const fill = new THREE.HemisphereLight('#fff7ea', '#b6a585', 0.55); S.add(fill);
