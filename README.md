@@ -16,6 +16,7 @@ Ebeveynler çocuklarına *"eskiden bu vardı"* diye anlatabilsin, gösterebilsin
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Web Audio](https://img.shields.io/badge/Web_Audio-Sentez-28332D?style=flat-square)
 ![Backend yok](https://img.shields.io/badge/Backend-yok-6b6255?style=flat-square)
+![Lisans](https://img.shields.io/badge/Lisans-Tüm_hakları_saklıdır-743B3D?style=flat-square)
 ![Mobil uyumlu](https://img.shields.io/badge/Telefon_%2B_Bilgisayar-uyumlu-4f6b43?style=flat-square)
 
 <img src="assets/qr.svg" alt="Siteyi telefonda açmak için QR kod" width="150"><br>
@@ -37,7 +38,7 @@ Ebeveynler çocuklarına *"eskiden bu vardı"* diye anlatabilsin, gösterebilsin
 - [Yerelde çalıştırma](#yerelde-çalıştırma)
 - [Klasör yapısı](#klasör-yapısı)
 - [Yol haritası](#yol-haritası)
-- [Lisanslar ve kaynaklar](#lisanslar-ve-kaynaklar)
+- [Lisans ve kaynaklar](#lisans-ve-kaynaklar)
 
 ---
 
@@ -231,13 +232,19 @@ build.js            Statik derleme (dosyaları dist/ klasörüne kopyalar)
 
 ---
 
-## Lisanslar ve kaynaklar
+## Lisans ve kaynaklar
 
-- **Kod:** bu proje için yazıldı.
+**© 2026 Dilara Bilişik. Tüm hakları saklıdır.** Bu depo yalnızca incelenmek için herkese açıktır. Kod, tasarım, metinler, modeller ve müzik sahibinin yazılı izni olmadan kopyalanamaz, değiştirilemez, dağıtılamaz ve başka projelerde kullanılamaz. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
+
+Aşağıdaki üçüncü taraf bileşenler bu kapsamın dışındadır ve kendi lisanslarına tabidir:
+
 - **three.js:** MIT lisansı.
 - **Fontlar:** Instrument Sans, Instrument Serif, Caveat, Courier Prime, VT323 (SIL Open Font License).
 - **HDR ortam ışıkları:** Poly Haven (CC0).
 - **glTF modeller (Khronos örnekleri):** Chair Damask Purplegold (CC BY 4.0, Eric Chadwick), Glass Vase Flowers (CC0, Eric Chadwick ve Rico Cilliers), ToyCar (CC0), sokak feneri Lantern (CC0, Microsoft ve sbtron).
+
+Projeye ait içerikle ilgili notlar:
+
 - **Müzik:** bu müze için bestelenip tarayıcıda sentezleniyor; kayıt kullanılmıyor.
 - **Radyo programları:** dönemin yayın türlerinin bu müze için yazılmış canlandırmaları.
 - **Metinler:** takvimdeki atasözleri ve Nasreddin Hoca fıkraları halk malıdır; fıkralar kendi sözlerimizle yazıldı. "Hatıra Takvimi" ve "Hatıra Radyosu" hayalî adlardır.
@@ -248,6 +255,6 @@ build.js            Statik derleme (dosyaları dist/ klasörüne kopyalar)
 
 **Fırat Üniversitesi · AWS Student Builder Group · Front-End Hackathon**
 
-Geliştiren: **Dilara Bilişik** · [@dildasoftware](https://github.com/dildasoftware)
+Geliştiren: **Dilara Bilişik** · [@dildasoftware](https://github.com/dildasoftware) · © 2026 Tüm hakları saklıdır
 
 </div>

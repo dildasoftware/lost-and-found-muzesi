@@ -1,0 +1,46 @@
+Lost & Found — Kaybolan Şeylerin Müzesi
+Telif Hakkı (c) 2026 Dilara Bilişik. Tüm hakları saklıdır.
+
+Bu depodaki yazılım, tasarım, metinler, görseller, 3B modeller (aşağıda
+"Üçüncü taraf bileşenler" bölümünde sayılanlar hariç), müzik bestesi ve
+diğer tüm içerik ("Eser") Dilara Bilişik'e aittir.
+
+Eser'in kaynak kodunun herkese açık olarak yayımlanması, bir kullanım izni
+anlamına gelmez. Sahibinin önceden verilmiş yazılı izni olmadan Eser'in
+tamamı veya herhangi bir bölümü:
+
+  - kopyalanamaz, çoğaltılamaz,
+  - değiştirilemez, uyarlanamaz veya türev çalışmalarda kullanılamaz,
+  - dağıtılamaz, yeniden yayımlanamaz, satılamaz veya kiralanamaz,
+  - ticari ya da ticari olmayan herhangi bir projede, yarışmada veya
+    üründe kullanılamaz.
+
+İstisna: GitHub Hizmet Şartları gereği, bu depo GitHub üzerinde
+görüntülenebilir ve GitHub içinde çatallanabilir (fork). Bu istisna,
+Eser'i GitHub dışında kullanma, yayımlama veya değiştirme hakkı vermez.
+
+İzin talepleri için: https://github.com/dildasoftware
+
+ÜÇÜNCÜ TARAF BİLEŞENLER
+Aşağıdaki bileşenler Dilara Bilişik'e ait değildir; her biri kendi
+lisansına tabidir ve bu lisans onları kapsamaz:
+
+  - three.js (vendor/) — MIT Lisansı
+  - Instrument Sans, Instrument Serif, Caveat, Courier Prime, VT323
+    yazı tipleri (assets/fonts/) — SIL Open Font License 1.1
+  - HDR ortam ışıkları (assets/hdr/) — Poly Haven, CC0
+  - glTF modeller (assets/models/), Khronos glTF örnekleri:
+    Chair Damask Purplegold — CC BY 4.0, Eric Chadwick;
+    Glass Vase Flowers — CC0; ToyCar — CC0; Lantern — CC0
+
+---
+
+Lost & Found — The Museum of Lost Things
+Copyright (c) 2026 Dilara Bilişik. All rights reserved.
+
+This repository is published for viewing only. No permission is granted to
+copy, modify, distribute, sublicense, sell or otherwise use any part of the
+work, for commercial or non-commercial purposes, without the prior written
+permission of the copyright holder. Viewing and forking within GitHub, as
+required by the GitHub Terms of Service, is permitted; this grants no other
+rights. Third-party components listed above remain under their own licenses.
