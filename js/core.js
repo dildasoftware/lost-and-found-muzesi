@@ -40,15 +40,17 @@ export const Q = detectQuality();
 
 /* ---------- SİNEMATİK RENK / GREN / VİNYET ---------- */
 const GradeShader = {
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uGrain: { value: 0.045 }, uVig: { value: 0.32 }, uCA: { value: 0.0012 }, uSepia: { value: 0 }, uFade: { value: 0 }, uFlash: { value: 0 }, uWarm: { value: 0.6 }, uScan: { value: 0 }, uLift: { value: 0.018 } },
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uGrain: { value: 0.045 }, uVig: { value: 0.32 }, uCA: { value: 0.0012 }, uSepia: { value: 0 }, uFade: { value: 0 }, uFlash: { value: 0 }, uWarm: { value: 0.35 }, uScan: { value: 0 }, uLift: { value: 0.004 }, uSat: { value: 1.12 }, uCon: { value: 1.06 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime,uGrain,uVig,uCA,uSepia,uFade,uFlash,uWarm,uScan,uLift; uniform vec2 uRes; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime,uGrain,uVig,uCA,uSepia,uFade,uFlash,uWarm,uScan,uLift,uSat,uCon; uniform vec2 uRes; varying vec2 vUv;
   float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
   void main(){ vec2 d=vUv-0.5; float r2=dot(d,d);
     vec3 c; c.r=texture2D(tDiffuse,vUv+d*uCA*r2*6.0).r; c.g=texture2D(tDiffuse,vUv).g; c.b=texture2D(tDiffuse,vUv-d*uCA*r2*6.0).b;
     float l=dot(c,vec3(0.299,0.587,0.114));
     vec3 warm=c*vec3(1.035,1.0,0.93); warm=mix(warm, warm+vec3(-0.01,0.004,-0.006)*(1.0-l), 0.8); c=mix(c,warm,uWarm);
     c=c*(1.0-uLift)+uLift*vec3(0.07,0.078,0.066);
+    // canlılık: hafif S eğrisi (kontrast) ve doygunluk; beyazlar sütleşmesin diye siyahlar kaldırılmaz
+    c=clamp((c-0.5)*uCon+0.5,0.0,1.0); c=mix(c,c*c*(3.0-2.0*c),(uCon-1.0)*0.6); float l2=dot(c,vec3(0.2126,0.7152,0.0722)); c=max(mix(vec3(l2),c,uSat),0.0);
     vec3 sep=vec3(l)*vec3(1.08,0.93,0.72); c=mix(c,sep,uSepia);
     c*=1.0-uVig*smoothstep(0.1,0.9,r2*2.3);
     c*=1.0-uScan*0.22*(0.5+0.5*sin(vUv.y*uRes.y*1.5708));
@@ -61,7 +63,7 @@ export class Engine {
   constructor(canvas) {
     const R = this.R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
     R.setPixelRatio(Q.dpr); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
-    R.toneMapping = THREE.AgXToneMapping; R.toneMappingExposure = 1.12; R.localClippingEnabled = true; // AgX: fotoğrafa daha yakın vurgu ve renk
+    R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.0; R.localClippingEnabled = true; // Khronos PBR Neutral: malzeme renklerini soldurmadan korur (AgX sahneyi gri ve sütlü gösteriyordu)
     this.pmrem = new THREE.PMREMGenerator(R);
     const s0 = new THREE.Scene(), c0 = new THREE.PerspectiveCamera(40, 1, 0.01, 200);
     const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: Q.msaa });
